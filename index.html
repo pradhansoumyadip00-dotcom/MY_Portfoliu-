@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="pearl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soumyadip Pradhan | AI & ML Student | Aspiring AI Engineer</title>
+  <meta name="description" content="Personal portfolio of Soumyadip Pradhan, a B.Tech CSE (AI & ML) student passionate about Artificial Intelligence, Machine Learning, programming, and software development.">
+  <meta name="keywords" content="Soumyadip Pradhan, AI Engineer, Machine Learning, B.Tech CSE, LPU, Developer, Portfolio, Memora Cloud">
+  <meta name="author" content="Soumyadip Pradhan">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Soumyadip Pradhan | AI & ML Student | Aspiring AI Engineer">
+  <meta property="og:description" content="Personal portfolio of Soumyadip Pradhan, a B.Tech CSE (AI & ML) student passionate about Artificial Intelligence, Machine Learning, programming, and software development.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/profile.png">
+
+  <!-- Typography: Outfit (Headings), Plus Jakarta Sans (Body), Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Outfit"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet with 10 Themes & Rich Animations -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl dynamic-card shadow-2xl border backdrop-blur-xl">
+    <div class="w-7 h-7 rounded-full dynamic-badge justify-center text-xs">
+      ✓
+    </div>
+    <span id="toast-message" class="text-sm font-medium">Notification message</span>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 1. NAVIGATION BAR (Sticky/Fixed) -->
+  <!-- ========================================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 dynamic-nav transition-all duration-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Brand / Logo -->
+      <a href="#home" class="flex items-center gap-3 focus:outline-none rounded-lg p-1 group" aria-label="Soumyadip Pradhan Home">
+        <span class="w-9 h-9 rounded-lg dynamic-badge justify-center font-heading font-bold text-sm group-hover:scale-105 transition-transform">
+          SP
+        </span>
+        <span class="font-heading font-bold text-lg tracking-tight hover:opacity-80 transition-opacity">
+          Soumyadip Pradhan
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 dynamic-card !p-1.5 !rounded-full shadow-sm" aria-label="Primary Navigation">
+        <a href="#home" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Home</a>
+        <a href="#about" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">About</a>
+        <a href="#projects" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Projects</a>
+        <a href="#education" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Education</a>
+        <a href="#skills" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Skills</a>
+        <a href="#contact" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Contact</a>
+      </nav>
+
+      <!-- Desktop Palette Studio Trigger & Contact CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <!-- Palette Switcher Button -->
+        <button 
+          type="button" 
+          class="open-palette-btn dynamic-btn-secondary px-3.5 py-2 text-xs font-semibold flex items-center gap-2 cursor-pointer focus:outline-none hover:scale-105 transition-transform" 
+          aria-label="Open Theme Palette Studio"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 014-4h4a4 4 0 014 4v1a3 3 0 01-3 3H7zm11-14a4 4 0 11-8 0 4 4 0 018 0zm2 10a2 2 0 100-4 2 2 0 000 4z" />
+          </svg>
+          <span>Theme:</span>
+          <span class="current-theme-label font-bold">Pearl</span>
+        </button>
+
+        <a href="#contact" class="dynamic-btn-primary px-5 py-2 inline-block text-sm focus:outline-none hover:scale-105 transition-transform">
+          Get in Touch
+        </a>
+      </div>
+
+      <!-- Mobile Right Controls (Palette Button + Hamburger) -->
+      <div class="flex items-center gap-2 md:hidden">
+        <button 
+          type="button" 
+          class="open-palette-btn p-2 rounded-lg dynamic-card text-xs flex items-center justify-center focus:outline-none cursor-pointer" 
+          aria-label="Theme Palette"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 014-4h4a4 4 0 014 4v1a3 3 0 01-3 3H7zm11-14a4 4 0 11-8 0 4 4 0 018 0zm2 10a2 2 0 100-4 2 2 0 000 4z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Menu Button -->
+        <button 
+          id="mobile-menu-btn" 
+          class="p-2 rounded-lg dynamic-card focus:outline-none cursor-pointer" 
+          aria-label="Open Navigation Menu" 
+          aria-expanded="false" 
+          aria-controls="mobile-menu"
+        >
+          <svg id="menu-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 dynamic-nav backdrop-blur-xl transition-all duration-200 opacity-0 -translate-y-2">
+      <nav class="flex flex-col space-y-2 pt-2" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">About</a>
+        <a href="#projects" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Projects</a>
+        <a href="#education" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Education</a>
+        <a href="#skills" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Skills</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Contact</a>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-[var(--border-subtle)] space-y-2">
+        <button type="button" class="open-palette-btn dynamic-btn-secondary w-full py-2.5 px-4 text-center text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
+          <span>🎨 Color Palette (<span class="current-theme-label">Pearl</span>)</span>
+        </button>
+        <a href="#contact" class="mobile-nav-link dynamic-btn-primary block w-full py-2.5 px-4 text-center">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ========================================================================= -->
+    <!-- 2. HERO / HOME SECTION -->
+    <!-- ========================================================================= -->
+    <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+      <!-- Animated Background Ambient Glow Orbs -->
+      <div class="absolute top-1/4 -left-20 w-96 h-96 rounded-full blur-3xl pointer-events-none -z-10 opacity-30 animate-pulse-glow" style="background-color: var(--accent-tint);"></div>
+      <div class="absolute bottom-10 right-10 w-[30rem] h-[30rem] rounded-full blur-3xl pointer-events-none -z-10 opacity-25 animate-pulse-glow" style="background-color: var(--accent-tint); animation-delay: 2s;"></div>
+      
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-7 flex flex-col items-start text-left reveal">
+            
+            <!-- Animated Focus Tag -->
+            <div class="dynamic-badge mb-6 animate-float">
+              <span class="w-2 h-2 rounded-full animate-pulse-dot" style="background-color: var(--accent-primary);"></span>
+              <span>B.Tech CSE (AI & ML) • Aspiring AI Engineer</span>
+            </div>
+
+            <!-- Main Heading with Glowing Aura -->
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4">
+              Hi, I'm <br class="hidden sm:inline" />
+              <span class="heading-aura">Soumyadip Pradhan</span>
+            </h1>
+
+            <!-- Subheading with Dynamic Typewriter Effect -->
+            <div class="text-lg sm:text-xl font-semibold mb-4 opacity-90 flex items-center gap-2 flex-wrap min-h-[32px]">
+              <span>B.Tech CSE (AI & ML) Student</span>
+              <span class="opacity-50">•</span>
+              <span id="hero-typewriter" class="font-bold" style="color: var(--accent-primary);"></span>
+              <span class="w-0.5 h-5 inline-block animate-pulse" style="background-color: var(--accent-primary);"></span>
+            </div>
+
+            <!-- Short Description -->
+            <p class="text-base sm:text-lg leading-relaxed max-w-xl mb-8 opacity-80">
+              Passionate about Machine Learning, Artificial Intelligence, and building data-driven solutions.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-6">
+              <a href="#projects" class="dynamic-btn-primary w-full sm:w-auto px-6 py-3 text-center focus:outline-none flex items-center justify-center gap-2">
+                <span>View My Work</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <a href="#contact" class="dynamic-btn-secondary w-full sm:w-auto px-6 py-3 text-center focus:outline-none flex items-center justify-center gap-2">
+                <span>Contact Me</span>
+              </a>
+            </div>
+
+            <!-- Quick Connect Chip (Click to Copy real email) -->
+            <div class="flex items-center gap-3 pt-2">
+              <span class="text-xs font-semibold uppercase tracking-wider opacity-60">Connect:</span>
+              <button type="button" class="copy-email-trigger dynamic-skill-chip !py-1.5 !px-3 !text-xs cursor-pointer" aria-label="Copy Email">
+                <span>✉ Copy Email</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Hero Portrait Card with User's Background-Removed Cutout & Floating Chips -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
+            <div class="relative w-full max-w-xs sm:max-w-sm">
+              
+              <!-- Floating Badge 1 (Top Left) -->
+              <div class="absolute -top-3 -left-3 sm:-left-5 z-20 dynamic-badge !py-1.5 !px-3 shadow-lg animate-float">
+                <span>🧠 AI & ML Student</span>
+              </div>
+
+              <!-- Main Portrait Container with Background Blend & 3D Tilt -->
+              <div class="portrait-container tilt-card p-3 relative z-10">
+                <div class="aspect-[4/5] rounded-xl overflow-hidden relative flex items-center justify-center">
+                  <img 
+                    src="assets/profile.png" 
+                    alt="Portrait of Soumyadip Pradhan - B.Tech CSE AI & ML Student" 
+                    class="w-full h-full object-cover object-top filter contrast-[1.02] drop-shadow-md"
+                    loading="eager"
+                  >
+                </div>
+                <div class="pt-3 pb-1 px-1 text-center">
+                  <p class="font-heading font-bold text-base">Soumyadip Pradhan</p>
+                  <p class="text-xs opacity-75">Lovely Professional University</p>
+                </div>
+              </div>
+
+              <!-- Floating Badge 2 (Bottom Right) -->
+              <div class="absolute -bottom-3 -right-3 sm:-right-4 z-20 dynamic-badge !py-1.5 !px-3 shadow-lg animate-float-delayed">
+                <span>🚀 Aspiring AI Engineer</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 3. ABOUT ME SECTION (Ultra Animated with Rotating Beams, Tabs & Spotlight) -->
+    <!-- ========================================================================= -->
+    <section id="about" class="py-24 border-t border-[var(--border-subtle)] dynamic-bg-secondary relative overflow-hidden">
+      <!-- Animated Background Ambient Glow Orbs -->
+      <div class="absolute top-10 -right-20 w-[28rem] h-[28rem] rounded-full blur-3xl pointer-events-none -z-10 opacity-30 animate-pulse-glow" style="background-color: var(--accent-tint);"></div>
+      <div class="absolute bottom-10 -left-20 w-[24rem] h-[24rem] rounded-full blur-3xl pointer-events-none -z-10 opacity-25 animate-pulse-glow" style="background-color: var(--accent-tint); animation-delay: 2.5s;"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header with Animated Badge & Radiant Heading Aura -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 reveal gap-4">
+          <div class="heading-halo">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full dynamic-badge mb-3 animate-float">
+              <span class="w-2 h-2 rounded-full animate-pulse-dot" style="background-color: var(--accent-primary);"></span>
+              <span class="text-xs uppercase tracking-wider font-bold">Introduction & Vision</span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight heading-aura">
+              About Me
+            </h2>
+          </div>
+
+          <!-- Interactive Tab Controls -->
+          <div class="flex items-center gap-1.5 p-1.5 rounded-xl dynamic-card shadow-sm self-start sm:self-auto">
+            <button type="button" data-tab="journey" class="about-tab-btn active px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer" style="background-color: var(--accent-tint); color: var(--accent-text);">
+              💡 My Journey
+            </button>
+            <button type="button" data-tab="vision" class="about-tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer opacity-80 hover:opacity-100" style="color: var(--text-secondary);">
+              🎯 Vision
+            </button>
+            <button type="button" data-tab="strengths" class="about-tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer opacity-80 hover:opacity-100" style="color: var(--text-secondary);">
+              🌟 Principles
+            </button>
+          </div>
+        </div>
+
+        <!-- About Grid with Animated Rotating Border Beam & Spotlight Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+          
+          <!-- Left: Portrait Photo Card with Rotating Border Beam & Floating Badges -->
+          <div class="lg:col-span-5 flex justify-center reveal">
+            <div class="relative w-full max-w-xs sm:max-w-sm">
+              
+              <!-- Floating Top Badge -->
+              <div class="absolute -top-4 -left-3 sm:-left-6 z-20 dynamic-badge !py-1.5 !px-3.5 shadow-xl animate-float">
+                <span>💡 AI Aspirant</span>
+              </div>
+
+              <!-- Animated Outer Frame with Rotating Glowing Beam -->
+              <div class="about-hero-card p-1 shadow-2xl">
+                <div class="about-hero-card-inner p-3 tilt-card">
+                  <div class="aspect-[4/5] rounded-2xl overflow-hidden relative flex items-center justify-center" style="background: radial-gradient(circle at 50% 40%, var(--accent-tint) 0%, var(--bg-secondary) 100%);">
+                    <img 
+                      src="assets/about-profile.png" 
+                      alt="Soumyadip Pradhan - About Me" 
+                      class="w-full h-full object-cover object-top filter contrast-[1.02] drop-shadow-lg transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="pt-3 pb-1 px-1 flex items-center justify-between text-xs">
+                    <div>
+                      <span class="font-heading font-bold text-sm block">Soumyadip Pradhan</span>
+                      <span class="text-[11px] opacity-70">Lovely Professional University</span>
+                    </div>
+                    <span class="dynamic-badge !py-1 !px-2.5 !text-[11px] font-bold">🎓 B.Tech CSE</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Bottom Badge -->
+              <div class="absolute -bottom-4 -right-3 sm:-right-4 z-20 dynamic-badge !py-1.5 !px-3.5 shadow-xl animate-float-delayed">
+                <span>⚡ 87% Grade A+</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Interactive Dynamic Tab Content & Glowing Animated Counters -->
+          <div class="lg:col-span-7 dynamic-card spotlight-card p-6 sm:p-9 space-y-6 leading-relaxed text-base reveal shadow-xl">
+            
+            <!-- Tab Pane 1: My Journey -->
+            <div id="tab-journey" class="about-tab-pane space-y-4 transition-all duration-300">
+              <div class="flex items-center gap-2 font-heading font-bold text-lg" style="color: var(--accent-primary);">
+                <span>🚀 Academic & Technical Journey</span>
+              </div>
+              <p>
+                I am currently pursuing my <strong class="font-semibold">B.Tech in Computer Science and Engineering</strong> at <strong class="font-semibold">Lovely Professional University (LPU)</strong>, specializing in <span class="font-semibold" style="color: var(--accent-primary);">Artificial Intelligence & Machine Learning</span>.
+              </p>
+              <p>
+                My foundation in computer science is built upon analytical problem-solving, clean software architecture, and a passion for turning complex theoretical models into high-performance computational solutions.
+              </p>
+            </div>
+
+            <!-- Tab Pane 2: Vision -->
+            <div id="tab-vision" class="about-tab-pane hidden space-y-4 opacity-0 transition-all duration-300">
+              <div class="flex items-center gap-2 font-heading font-bold text-lg" style="color: var(--accent-primary);">
+                <span>🎯 Engineering Vision</span>
+              </div>
+              <p>
+                As an aspiring AI engineer, my vision is to master machine learning algorithms, deep learning architectures, and scalable full-stack development to build intelligent systems that solve real-world problems.
+              </p>
+              <p>
+                I actively explore modern data pipelines, model optimization, and algorithmic efficiency with rigorous attention to clean, reliable code.
+              </p>
+            </div>
+
+            <!-- Tab Pane 3: Principles -->
+            <div id="tab-strengths" class="about-tab-pane hidden space-y-4 opacity-0 transition-all duration-300">
+              <div class="flex items-center gap-2 font-heading font-bold text-lg" style="color: var(--accent-primary);">
+                <span>🌟 Core Principles</span>
+              </div>
+              <p>
+                Continuous learning, disciplined coding, and data-driven reasoning form the bedrock of my academic and software engineering work.
+              </p>
+              <p>
+                Whether designing structured algorithmic solutions in C++/Python or building responsive web interfaces, I strive for excellence, modularity, and speed.
+              </p>
+            </div>
+
+            <!-- Animated Highlights Counters Grid (Accurate 87% Score) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[var(--border-subtle)]">
+              
+              <!-- Metric 1: Class 12 Score -->
+              <div class="p-4 rounded-xl border border-[var(--border-subtle)] text-center transition-all duration-300 hover:scale-105 hover:border-[var(--accent-primary)] group cursor-pointer" style="background-color: var(--bg-primary);">
+                <div class="font-heading font-extrabold text-3xl stat-counter group-hover:scale-110 transition-transform" data-target="87" data-suffix="%" style="color: var(--accent-primary);">0%</div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider opacity-75 mt-1">Class 12 Score</p>
+                <span class="text-[10px] opacity-60 block mt-0.5">435 / 500 • Grade A+</span>
+              </div>
+
+              <!-- Metric 2: Madhyamik Score -->
+              <div class="p-4 rounded-xl border border-[var(--border-subtle)] text-center transition-all duration-300 hover:scale-105 hover:border-[var(--accent-primary)] group cursor-pointer" style="background-color: var(--bg-primary);">
+                <div class="font-heading font-extrabold text-3xl stat-counter group-hover:scale-110 transition-transform" data-target="87.14" data-suffix="%" style="color: var(--accent-primary);">0%</div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider opacity-75 mt-1">Madhyamik Score</p>
+                <span class="text-[10px] opacity-60 block mt-0.5">610 / 700 • Grade A+</span>
+              </div>
+
+              <!-- Metric 3: Core Languages -->
+              <div class="p-4 rounded-xl border border-[var(--border-subtle)] text-center col-span-2 sm:col-span-1 transition-all duration-300 hover:scale-105 hover:border-[var(--accent-primary)] group cursor-pointer" style="background-color: var(--bg-primary);">
+                <div class="font-heading font-extrabold text-3xl stat-counter group-hover:scale-110 transition-transform" data-target="3" data-suffix="+" style="color: var(--accent-primary);">0+</div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider opacity-75 mt-1">Core Languages</p>
+                <span class="text-[10px] opacity-60 block mt-0.5">Python, C/C++, Java</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Core Focus Area with Radiant Sub-Heading -->
+        <div class="reveal">
+          <div class="mb-8 flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="font-heading text-2xl font-bold heading-aura">Core Focus Areas</h3>
+              <p class="text-sm opacity-75">Key domains of active technical practice and research.</p>
+            </div>
+            <div class="dynamic-badge text-xs">
+              <span>⚡ Active Specializations</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Focus Card 1 -->
+            <div class="dynamic-card spotlight-card p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
+              <div class="w-12 h-12 rounded-xl dynamic-badge justify-center font-bold text-xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-md">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl mb-2.5">Problem-Solving</h4>
+              <p class="text-sm leading-relaxed opacity-80">
+                Applying analytical thinking, algorithmic reasoning, and efficient data structures to tackle complex computational challenges.
+              </p>
+            </div>
+
+            <!-- Focus Card 2 -->
+            <div class="dynamic-card spotlight-card p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
+              <div class="w-12 h-12 rounded-xl dynamic-badge justify-center font-bold text-xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-md">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl mb-2.5">Machine Learning Algorithms</h4>
+              <p class="text-sm leading-relaxed opacity-80">
+                Studying statistical modeling, foundational machine learning algorithms, and intelligent systems capable of learning from data.
+              </p>
+            </div>
+
+            <!-- Focus Card 3 -->
+            <div class="dynamic-card spotlight-card p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
+              <div class="w-12 h-12 rounded-xl dynamic-badge justify-center font-bold text-xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-md">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-xl mb-2.5">Software Development</h4>
+              <p class="text-sm leading-relaxed opacity-80">
+                Writing clean, structured, and maintainable code with modern languages, web technologies, and collaborative Git workflows.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 4. FEATURED PROJECTS SECTION (Live Full-Stack & Web Apps) -->
+    <!-- ========================================================================= -->
+    <section id="projects" class="py-24 border-t border-[var(--border-subtle)] relative overflow-hidden">
+      <!-- Ambient Glow Orb in background -->
+      <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none -z-10 opacity-25 animate-pulse-glow" style="background-color: var(--accent-tint);"></div>
+      
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header with Radiant Heading Aura -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 reveal gap-4">
+          <div class="heading-halo">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full dynamic-badge mb-3 animate-float">
+              <span class="w-2 h-2 rounded-full animate-pulse-dot" style="background-color: var(--accent-primary);"></span>
+              <span class="text-xs uppercase tracking-wider font-bold">Handcrafted Applications</span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight heading-aura">
+              Featured Projects
+            </h2>
+          </div>
+          <p class="text-sm opacity-75 max-w-md">
+            Production-ready web applications, private cloud vaults, and interactive digital experiences.
+          </p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- PROJECT 1: Memora — Private Cloud Vault & Multimedia Hub -->
+          <article class="dynamic-card spotlight-card p-6 sm:p-8 flex flex-col justify-between reveal group hover:border-[var(--accent-primary)] transition-all duration-300">
+            <div>
+              <!-- Project Card Top Header -->
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Live Production App</span>
+                </div>
+                <span class="dynamic-badge !text-[11px] !py-0.5 !px-2.5">Cloud Vault</span>
+              </div>
+
+              <!-- Project Title & Icon -->
+              <div class="flex items-start gap-3.5 mb-3">
+                <div class="w-12 h-12 rounded-xl dynamic-badge justify-center text-xl shrink-0 font-bold shadow-md group-hover:scale-110 transition-transform">
+                  ☁️
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-2xl group-hover:text-[var(--accent-primary)] transition-colors">
+                    Memora — Private Cloud Vault
+                  </h3>
+                  <p class="text-xs opacity-70 mt-0.5">Secure Multimedia Storage & 3D Interactive Hub</p>
+                </div>
+              </div>
+
+              <!-- Project Description -->
+              <p class="text-sm leading-relaxed opacity-85 mb-6">
+                A full-featured private cloud and multimedia storage platform with master gatekeeper authentication. Features 4K transparent cutouts gallery, 14-track built-in music player, cinematic video vault, interactive 3D turnable memory books, and an integrated AI support desk.
+              </p>
+
+              <!-- Key Highlights / Features List -->
+              <div class="space-y-2 mb-6 text-xs opacity-80">
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>Master Vault Authentication & User Security</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>14-Track Streaming Music Vault & Video Player</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>Cinematic 3D Memory Albums & Custom Wallpaper Studio</span>
+                </div>
+              </div>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="dynamic-badge !text-[11px]">Cloud Architecture</span>
+                <span class="dynamic-badge !text-[11px]">Node.js</span>
+                <span class="dynamic-badge !text-[11px]">Media Streaming</span>
+                <span class="dynamic-badge !text-[11px]">3D Web Experience</span>
+                <span class="dynamic-badge !text-[11px]">Render Deployment</span>
+              </div>
+            </div>
+
+            <!-- Action Links -->
+            <div class="flex items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
+              <a 
+                href="https://private-cloud-z7ih.onrender.com/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="dynamic-btn-primary flex-1 py-2.5 px-4 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
+              >
+                <span>Launch Cloud App</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
+              <a 
+                href="https://github.com/pradhansoumyadip00-dotcom" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="dynamic-btn-secondary py-2.5 px-4 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
+                title="View GitHub Profile"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Soumya Digital World — Web Platform & Services -->
+          <article class="dynamic-card spotlight-card p-6 sm:p-8 flex flex-col justify-between reveal group hover:border-[var(--accent-primary)] transition-all duration-300">
+            <div>
+              <!-- Project Card Top Header -->
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Live Production App</span>
+                </div>
+                <span class="dynamic-badge !text-[11px] !py-0.5 !px-2.5">Web Platform</span>
+              </div>
+
+              <!-- Project Title & Icon -->
+              <div class="flex items-start gap-3.5 mb-3">
+                <div class="w-12 h-12 rounded-xl dynamic-badge justify-center text-xl shrink-0 font-bold shadow-md group-hover:scale-110 transition-transform">
+                  🌐
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-2xl group-hover:text-[var(--accent-primary)] transition-colors">
+                    Soumya Digital World
+                  </h3>
+                  <p class="text-xs opacity-70 mt-0.5">Interactive Web Platform & Digital Services</p>
+                </div>
+              </div>
+
+              <!-- Project Description -->
+              <p class="text-sm leading-relaxed opacity-85 mb-6">
+                An interactive personal digital platform showcasing Full-Stack web development capabilities, AI & ML services, and cybersecurity solutions. Engineered with custom CSS animations, typed text effects, circular skill meters, and interactive client message dispatching.
+              </p>
+
+              <!-- Key Highlights / Features List -->
+              <div class="space-y-2 mb-6 text-xs opacity-80">
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>Animated Dynamic Skill Bars & Circular Visualizers</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>Multi-Disciplinary Service Modules (AI, Dev, Security)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>Ultra-Fast Vercel Edge Global Deployment</span>
+                </div>
+              </div>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="dynamic-badge !text-[11px]">HTML5 / CSS3</span>
+                <span class="dynamic-badge !text-[11px]">JavaScript</span>
+                <span class="dynamic-badge !text-[11px]">Typed.js</span>
+                <span class="dynamic-badge !text-[11px]">Responsive UI</span>
+                <span class="dynamic-badge !text-[11px]">Vercel Edge</span>
+              </div>
+            </div>
+
+            <!-- Action Links -->
+            <div class="flex items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
+              <a 
+                href="https://soumya-five.vercel.app/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="dynamic-btn-primary flex-1 py-2.5 px-4 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
+              >
+                <span>Explore Live Site</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
+              <a 
+                href="https://github.com/pradhansoumyadip00-dotcom" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="dynamic-btn-secondary py-2.5 px-4 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
+                title="View GitHub Profile"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 5. EDUCATION SECTION (With Traveling Laser Beam & Ripple Nodes) -->
+    <!-- ========================================================================= -->
+    <section id="education" class="py-20 border-t border-[var(--border-subtle)] relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header with Radiant Heading Aura -->
+        <div class="max-w-2xl mb-12 reveal heading-halo">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--accent-primary);">Academic Roadmap</p>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight heading-aura">
+            Education
+          </h2>
+          <p class="text-sm mt-2 opacity-75">Academic credentials and formal education history.</p>
+        </div>
+
+        <!-- Timeline Cards Container with Vertical Animated Light Track -->
+        <div class="relative space-y-8 pl-8 sm:pl-10">
+          
+          <!-- Animated Vertical Traveling Laser Beam Track -->
+          <div class="timeline-laser-line">
+            <div class="timeline-laser-pulse"></div>
+          </div>
+
+          <!-- Card 1: Current Degree (Highlighted) -->
+          <article class="dynamic-card p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" style="border-left: 4px solid var(--accent-primary);" aria-labelledby="edu-curr-heading">
+            
+            <!-- Timeline Node Ripple Icon -->
+            <div class="absolute -left-11 sm:-left-13 top-6 w-6 h-6 rounded-full dynamic-badge justify-center text-xs timeline-milestone-node shadow-md" style="background-color: var(--accent-primary); color: #FFFFFF;">
+              1
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+              <div>
+                <div class="dynamic-badge mb-3">
+                  <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent-primary);"></span>
+                  <span>Currently Pursuing</span>
+                </div>
+                <h3 id="edu-curr-heading" class="font-heading text-xl sm:text-2xl font-bold mb-1">
+                  B.Tech in Computer Science and Engineering
+                </h3>
+                <p class="font-semibold text-sm sm:text-base mb-2" style="color: var(--accent-primary);">
+                  Specialization in Artificial Intelligence & Machine Learning
+                </p>
+                <p class="font-medium text-sm flex items-center gap-2 opacity-80">
+                  <svg class="w-4 h-4 shrink-0" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                  Lovely Professional University (LPU)
+                </p>
+              </div>
+              
+              <div class="md:text-right shrink-0">
+                <span class="text-xs font-semibold uppercase tracking-wider block opacity-70">Degree Level</span>
+                <span class="font-medium text-sm">Undergraduate</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Higher Secondary (Class 12) - 2025 (Clearly 87% Score) -->
+          <article class="dynamic-card p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" aria-labelledby="edu-hs-heading">
+            
+            <!-- Timeline Node Ripple Icon -->
+            <div class="absolute -left-11 sm:-left-13 top-6 w-6 h-6 rounded-full dynamic-badge justify-center text-xs timeline-milestone-node shadow-md" style="background-color: var(--accent-primary); color: #FFFFFF;">
+              2
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+              <div>
+                <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded dynamic-badge mb-2 inline-block">
+                  Year: 2025
+                </span>
+                <h3 id="edu-hs-heading" class="font-heading text-xl font-bold mb-1">
+                  Higher Secondary (Class 12)
+                </h3>
+                <p class="text-sm mb-1 opacity-75">
+                  West Bengal Council of Higher Secondary Education (WBCHSE)
+                </p>
+                <p class="text-sm">
+                  Institution: <span class="font-medium">Sonachura K.C.A. Milan Vidyamandir</span>
+                </p>
+              </div>
+
+              <div class="md:text-right shrink-0">
+                <span class="inline-flex items-center px-3 py-1 rounded text-xs font-semibold dynamic-badge">
+                  Result: Passed (Grade A+)
+                </span>
+              </div>
+            </div>
+
+            <!-- Grade & 87% Score Breakdown Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[var(--border-subtle)] text-center">
+              <div class="p-3 rounded-lg border border-[var(--border-subtle)]" style="background-color: var(--bg-secondary);">
+                <span class="text-xs block mb-0.5 font-medium opacity-70">Grand Total</span>
+                <span class="font-heading font-bold text-base">435 / 500</span>
+              </div>
+              <div class="p-3 rounded-lg dynamic-badge justify-center" style="background-color: var(--accent-tint);">
+                <div>
+                  <span class="text-xs block mb-0.5 font-semibold">Percentage</span>
+                  <span class="font-heading font-bold text-lg" style="color: var(--accent-text);">87%</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border-subtle)]" style="background-color: var(--bg-secondary);">
+                <span class="text-xs block mb-0.5 font-medium opacity-70">Grade</span>
+                <span class="font-heading font-bold text-base">A+</span>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border-subtle)]" style="background-color: var(--bg-secondary);">
+                <span class="text-xs block mb-0.5 font-medium opacity-70">Percentile</span>
+                <span class="font-heading font-bold text-base">97.23%</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Secondary (Class 10 / Madhyamik) - 2023 -->
+          <article class="dynamic-card p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" aria-labelledby="edu-sec-heading">
+            
+            <!-- Timeline Node Ripple Icon -->
+            <div class="absolute -left-11 sm:-left-13 top-6 w-6 h-6 rounded-full dynamic-badge justify-center text-xs timeline-milestone-node shadow-md" style="background-color: var(--accent-primary); color: #FFFFFF;">
+              3
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+              <div>
+                <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded dynamic-badge mb-2 inline-block">
+                  Year: 2023
+                </span>
+                <h3 id="edu-sec-heading" class="font-heading text-xl font-bold mb-1">
+                  Secondary (Class 10 / Madhyamik)
+                </h3>
+                <p class="text-sm mb-1 opacity-75">
+                  West Bengal Board of Secondary Education (WBBSE)
+                </p>
+                <p class="text-sm">
+                  Institution: <span class="font-medium">Sonachura K.C.A. Milan Vidyamandir</span>
+                </p>
+              </div>
+
+              <div class="md:text-right shrink-0">
+                <span class="inline-flex items-center px-3 py-1 rounded text-xs font-semibold dynamic-badge">
+                  Result: Passed (Grade A+)
+                </span>
+              </div>
+            </div>
+
+            <!-- Grade Breakdown Grid -->
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border-subtle)] text-center">
+              <div class="p-3 rounded-lg border border-[var(--border-subtle)]" style="background-color: var(--bg-secondary);">
+                <span class="text-xs block mb-0.5 font-medium opacity-70">Grand Total</span>
+                <span class="font-heading font-bold text-base">610 / 700</span>
+              </div>
+              <div class="p-3 rounded-lg dynamic-badge justify-center">
+                <div>
+                  <span class="text-xs block mb-0.5 font-semibold">Percentage</span>
+                  <span class="font-heading font-bold text-base">87.14%</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border-subtle)]" style="background-color: var(--bg-secondary);">
+                <span class="text-xs block mb-0.5 font-medium opacity-70">Grade</span>
+                <span class="font-heading font-bold text-base">A+</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 6. SKILLS SECTION (With Category Filters) -->
+    <!-- ========================================================================= -->
+    <section id="skills" class="py-20 border-t border-[var(--border-subtle)] dynamic-bg-secondary">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header with Radiant Heading Aura -->
+        <div class="max-w-2xl mb-10 reveal heading-halo">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--accent-primary);">Capabilities</p>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight heading-aura">
+            Skills
+          </h2>
+          <p class="text-sm mt-2 opacity-75">Core technical competencies and programming tools.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-10 reveal">
+          <button type="button" data-filter="all" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border border-[var(--border-subtle)] cursor-pointer hover:scale-105" style="background-color: var(--accent-primary); color: var(--btn-text);">
+            All Skills
+          </button>
+          <button type="button" data-filter="core" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border border-[var(--border-subtle)] cursor-pointer opacity-80 hover:opacity-100 hover:scale-105" style="background-color: var(--bg-card); color: var(--text-secondary);">
+            Technical / Core
+          </button>
+          <button type="button" data-filter="languages" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border border-[var(--border-subtle)] cursor-pointer opacity-80 hover:opacity-100 hover:scale-105" style="background-color: var(--bg-card); color: var(--text-secondary);">
+            Programming Languages
+          </button>
+          <button type="button" data-filter="web-tools" class="skill-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all border border-[var(--border-subtle)] cursor-pointer opacity-80 hover:opacity-100 hover:scale-105" style="background-color: var(--bg-card); color: var(--text-secondary);">
+            Web & Tools
+          </button>
+        </div>
+
+        <!-- Categorized Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Category 1: TECHNICAL / CORE -->
+          <div class="skill-category-card dynamic-card p-6 sm:p-7 reveal transition-all duration-300" data-category="core">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
+              <div class="w-8 h-8 rounded-lg dynamic-badge justify-center font-bold text-xs">
+                01
+              </div>
+              <h3 class="font-heading font-bold text-lg">Technical / Core</h3>
+            </div>
+            
+            <div class="flex flex-col gap-2.5">
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>Artificial Intelligence</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>Machine Learning basics</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>Data Structures & Algorithms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: PROGRAMMING LANGUAGES -->
+          <div class="skill-category-card dynamic-card p-6 sm:p-7 reveal transition-all duration-300" data-category="languages">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
+              <div class="w-8 h-8 rounded-lg dynamic-badge justify-center font-bold text-xs">
+                02
+              </div>
+              <h3 class="font-heading font-bold text-lg">Programming Languages</h3>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>Python</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>C</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>C++</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>Java</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: WEB & TOOLS -->
+          <div class="skill-category-card dynamic-card p-6 sm:p-7 reveal transition-all duration-300" data-category="web-tools">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
+              <div class="w-8 h-8 rounded-lg dynamic-badge justify-center font-bold text-xs">
+                03
+              </div>
+              <h3 class="font-heading font-bold text-lg">Web & Tools</h3>
+            </div>
+            
+            <div class="flex flex-wrap gap-2.5">
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>HTML5</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>CSS3</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>JavaScript</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>Git</span>
+              </div>
+              <div class="dynamic-skill-chip">
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span>GitHub</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 7. CONTACT SECTION & SOCIAL LINKS (Masked Email with Live Copy Handler) -->
+    <!-- ========================================================================= -->
+    <section id="contact" class="py-20 border-t border-[var(--border-subtle)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header with Radiant Heading Aura -->
+        <div class="max-w-2xl mb-12 reveal heading-halo">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--accent-primary);">Connect</p>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight heading-aura">
+            Contact
+          </h2>
+          <p class="text-sm mt-2 opacity-75">Get in touch for academic inquiries, collaborations, or discussions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column: Social & Professional Links -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            
+            <div class="dynamic-card p-6 sm:p-7 space-y-6">
+              <div>
+                <h3 class="font-heading font-bold text-lg mb-1">Direct Details</h3>
+                <p class="text-xs opacity-75">Reach out directly via the channels below.</p>
+              </div>
+
+              <!-- Links List -->
+              <div class="space-y-4">
+                
+                <!-- Email Link (Masked Display, Copies Real Email on Click) -->
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider block mb-1 opacity-70">Direct Email</span>
+                  <button type="button" class="copy-email-trigger font-medium text-sm transition-colors flex items-center gap-2 focus:outline-none rounded hover:opacity-80 cursor-pointer text-left w-full" aria-label="Copy Email Address">
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span class="font-mono text-xs sm:text-sm">pradhan••••••••@gmail.com</span>
+                    <span class="dynamic-badge !py-0.5 !px-2 !text-[10px] ml-auto">Click to Copy</span>
+                  </button>
+                </div>
+
+                <!-- LinkedIn Link Placeholder -->
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider block mb-1 opacity-70">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/soumyadip-pradhan-12005b384/" target="_blank" rel="noopener noreferrer" class="font-medium text-sm transition-colors flex items-center gap-2 focus:outline-none rounded hover:opacity-80">
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--accent-primary);" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    <span>Soumyadip Pradhan (LinkedIn)</span>
+                  </a>
+                </div>
+
+                <!-- GitHub Link -->
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider block mb-1 opacity-70">GitHub</span>
+                  <a href="https://github.com/pradhansoumyadip00-dotcom" target="_blank" rel="noopener noreferrer" class="font-medium text-sm transition-colors flex items-center gap-2 focus:outline-none rounded hover:opacity-80">
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--accent-primary);" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span>@pradhansoumyadip00-dotcom</span>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Contact Form -->
+          <div class="lg:col-span-7 reveal">
+            <div class="dynamic-card p-6 sm:p-8">
+              
+              <h3 class="font-heading font-bold text-xl mb-2">Send a Message</h3>
+              <p class="text-sm mb-6 opacity-75">Complete the form below to connect with me.</p>
+
+              <form id="contact-form" class="space-y-4" novalidate>
+                
+                <!-- Name & Email Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-80">
+                      Name <span class="text-rose-500" aria-hidden="true">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      id="name" 
+                      name="name" 
+                      required 
+                      placeholder="Your Full Name"
+                      class="w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none"
+                      style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                    >
+                  </div>
+
+                  <div>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-80">
+                      Email <span class="text-rose-500" aria-hidden="true">*</span>
+                    </label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      name="email" 
+                      required 
+                      placeholder="name@example.com"
+                      class="w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none"
+                      style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                    >
+                  </div>
+                </div>
+
+                <!-- Subject -->
+                <div>
+                  <label for="subject" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-80">
+                    Subject <span class="text-rose-500" aria-hidden="true">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="subject" 
+                    name="subject" 
+                    required 
+                    placeholder="Subject of your message"
+                    class="w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none"
+                    style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                  >
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="message" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 opacity-80">
+                    Message <span class="text-rose-500" aria-hidden="true">*</span>
+                  </label>
+                  <textarea 
+                    id="message" 
+                    name="message" 
+                    rows="4" 
+                    required 
+                    placeholder="Write your message here..."
+                    class="w-full p-3.5 rounded-lg border text-sm transition-colors resize-none focus:outline-none"
+                    style="background-color: var(--bg-primary); border-color: var(--border-subtle); color: var(--text-primary);"
+                  ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                  type="submit" 
+                  class="dynamic-btn-primary w-full py-3 px-6 text-sm flex items-center justify-center gap-2 cursor-pointer focus:outline-none hover:scale-[1.01] active:scale-[0.99] transition-transform"
+                >
+                  <span>Send Message</span>
+                </button>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 8. FOOTER -->
+  <!-- ========================================================================= -->
+  <footer class="py-8 border-t border-[var(--border-subtle)] dynamic-bg-secondary text-center">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm opacity-75">
+        &copy; 2026 Soumyadip Pradhan. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button with Circular Progress -->
+  <button id="back-to-top" class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full dynamic-card border shadow-2xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-6 hover:scale-110 cursor-pointer" aria-label="Back to Top">
+    <svg class="w-12 h-12 -rotate-90 absolute" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="var(--border-subtle)" stroke-width="2.5"></circle>
+      <circle id="scroll-progress-circle" cx="20" cy="20" r="18" fill="none" stroke="var(--accent-primary)" stroke-width="2.5" stroke-dasharray="113.097" stroke-dashoffset="113.097" stroke-linecap="round" class="transition-all duration-100"></circle>
+    </svg>
+    <svg class="w-4 h-4 z-10" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- Floating Bottom Controls Container (Palette + AI Chatbot) -->
+  <div class="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+    
+    <!-- Palette Studio Trigger Button -->
+    <button 
+      type="button" 
+      class="open-palette-btn dynamic-card !rounded-full px-3.5 py-3 shadow-xl flex items-center gap-2 font-heading font-semibold text-xs sm:text-sm hover:scale-105 transition-transform cursor-pointer focus:outline-none"
+      aria-label="Open 10-Theme Palette Studio"
+    >
+      <span class="w-2.5 h-2.5 rounded-full animate-pulse-dot" style="background-color: var(--accent-primary);"></span>
+      <span class="hidden sm:inline">🎨 Color Schemes</span>
+      <span class="sm:hidden">🎨</span>
+    </button>
+
+    <!-- AI Chatbot Launcher Button -->
+    <button 
+      id="chatbot-launcher" 
+      type="button" 
+      class="dynamic-btn-primary !rounded-full px-4 py-3 shadow-2xl flex items-center gap-2.5 font-heading font-bold text-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer focus:outline-none"
+      aria-label="Open AI Chatbot"
+    >
+      <span class="text-base">🤖</span>
+      <span class="hidden sm:inline">Chat with AI</span>
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    </button>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 9. INTERACTIVE AI CHATBOT WINDOW (Drawer Modal) -->
+  <!-- ========================================================================= -->
+  <div id="chatbot-window" class="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-96 max-w-sm dynamic-card !rounded-2xl shadow-2xl border flex flex-col overflow-hidden hidden opacity-0 scale-95 translate-y-4 pointer-events-none" style="height: 480px; max-height: 82vh;">
+    
+    <!-- Chat Header -->
+    <div class="p-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between dynamic-bg-secondary">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full dynamic-badge justify-center text-sm font-bold shrink-0">
+          🤖
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-sm leading-tight flex items-center gap-1.5">
+            <span>Soumyadip's AI</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+          </h4>
+          <p class="text-[10px] opacity-75 leading-none mt-0.5">Online & Ready to help</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <!-- Clear Chat Button -->
+        <button id="clear-chatbot-btn" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 opacity-70 hover:opacity-100 transition-opacity cursor-pointer" title="Clear Chat History" aria-label="Clear Chat History">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+        </button>
+        <!-- Close Button -->
+        <button id="close-chatbot-btn" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 opacity-70 hover:opacity-100 transition-opacity cursor-pointer" title="Minimize Chat" aria-label="Close Chat Window">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Messages Feed -->
+    <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs sm:text-sm" style="background-color: var(--bg-primary);">
+      <!-- Bot Welcome Bubble -->
+      <div class="flex justify-start">
+        <div class="chat-bubble-bot p-3.5 text-xs sm:text-sm leading-relaxed max-w-[88%] shadow-sm">
+          👋 Hi! I'm <strong>Soumyadip's AI Assistant</strong>. Ask me anything about Soumyadip's projects (like <strong>Memora Cloud</strong> & <strong>Digital World</strong>), education, skills, or contact info!
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Suggestion Chips -->
+    <div class="px-3 py-2 border-t border-[var(--border-subtle)] dynamic-bg-secondary flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-none">
+      <button type="button" data-prompt="Show me his featured projects" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        🚀 Projects
+      </button>
+      <button type="button" data-prompt="Who is Soumyadip?" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        💡 Who is he?
+      </button>
+      <button type="button" data-prompt="What are his core skills and languages?" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        💻 Skills
+      </button>
+      <button type="button" data-prompt="Tell me about his academic results" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        📊 Results
+      </button>
+      <button type="button" data-prompt="How can I contact Soumyadip?" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        📬 Contact
+      </button>
+    </div>
+
+    <!-- Chat Input Form -->
+    <form id="chatbot-form" class="p-2.5 border-t border-[var(--border-subtle)] flex items-center gap-2 bg-[var(--bg-card)]">
+      <input 
+        type="text" 
+        id="chatbot-input" 
+        placeholder="Ask anything about Soumyadip or his projects..." 
+        autocomplete="off" 
+        class="flex-1 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border-subtle)] focus:outline-none transition-colors"
+        style="background-color: var(--bg-primary); color: var(--text-primary);"
+      >
+      <button 
+        type="submit" 
+        class="dynamic-btn-primary p-2 rounded-xl flex items-center justify-center cursor-pointer shrink-0 hover:scale-105 transition-transform"
+        aria-label="Send Message"
+      >
+        <svg class="w-4 h-4 rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </button>
+    </form>
+
+  </div>
+
+  <!-- Theme Palette Modal / Drawer -->
+  <div id="palette-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200" role="dialog" aria-modal="true" aria-labelledby="palette-modal-title">
+    
+    <!-- Backdrop -->
+    <div id="palette-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm"></div>
+
+    <!-- Modal Content Container -->
+    <div class="relative dynamic-card !rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto z-10 shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between pb-4 border-b border-[var(--border-subtle)] mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider block" style="color: var(--accent-primary);">Color Scheme Studio</span>
+          <h3 id="palette-modal-title" class="font-heading font-bold text-2xl mt-0.5">
+            Choose a Color Palette
+          </h3>
+          <p class="text-xs sm:text-sm mt-1 opacity-75">
+            Select from 10 curated color schemes. The entire website updates live.
+          </p>
+        </div>
+        <button 
+          id="close-palette-btn" 
+          class="p-2 rounded-lg dynamic-card text-xs hover:opacity-80 focus:outline-none cursor-pointer" 
+          aria-label="Close Palette Studio"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 10 Theme Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        
+        <!-- Scheme 1: Ink wash -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="ink-wash">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F8F9FA;"></span>
+            <span style="background-color: #EEF0F2;"></span>
+            <span style="background-color: #1F2937;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">1. Ink wash</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Gray monochromatic</p>
+          </div>
+        </button>
+
+        <!-- Scheme 2: Neutral elegance -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="neutral-elegance">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F7F4EE;"></span>
+            <span style="background-color: #EFEAE0;"></span>
+            <span style="background-color: #8C5E39;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">2. Neutral elegance</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Beige, gray & brown</p>
+          </div>
+        </button>
+
+        <!-- Scheme 3: Jade pebble morning -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="jade-pebble">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F2F8F5;"></span>
+            <span style="background-color: #E4F0EB;"></span>
+            <span style="background-color: #2D6A4F;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">3. Jade pebble morning</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Shades of green & blue</p>
+          </div>
+        </button>
+
+        <!-- Scheme 4: Woodland -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="woodland">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F6F3EE;"></span>
+            <span style="background-color: #ECE6DC;"></span>
+            <span style="background-color: #6B8E23;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">4. Woodland</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Brown with chartreuse</p>
+          </div>
+        </button>
+
+        <!-- Scheme 5: Driftwood pearl morning -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="driftwood-pearl">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F7F4F5;"></span>
+            <span style="background-color: #EEE7EA;"></span>
+            <span style="background-color: #A65B6E;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">5. Driftwood pearl</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Browns, pinks & blues</p>
+          </div>
+        </button>
+
+        <!-- Scheme 6: Graphite -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="graphite">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F2F5F8;"></span>
+            <span style="background-color: #E5ECF2;"></span>
+            <span style="background-color: #2E5B88;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">6. Graphite</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Gray, blue & pink</p>
+          </div>
+        </button>
+
+        <!-- Scheme 7: Urban slate -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="urban-slate">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F0F2F5;"></span>
+            <span style="background-color: #E3E7ED;"></span>
+            <span style="background-color: #364F6B;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">7. Urban slate</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Foggy cityscapes & slate</p>
+          </div>
+        </button>
+
+        <!-- Scheme 8: Pearl -->
+        <button type="button" class="theme-swatch-btn active-theme" data-theme-id="pearl">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #FAF8F5;"></span>
+            <span style="background-color: #F4EFEB;"></span>
+            <span style="background-color: #6E327B;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">8. Pearl</p>
+              <svg class="theme-check-icon w-4 h-4" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Warm pearl with purple</p>
+          </div>
+        </button>
+
+        <!-- Scheme 9: Vichy -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="vichy">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F2F7F8;"></span>
+            <span style="background-color: #E3EFF2;"></span>
+            <span style="background-color: #0E8388;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">9. Vichy</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Soft gray & vibrant teal</p>
+          </div>
+        </button>
+
+        <!-- Scheme 10: Sorbet -->
+        <button type="button" class="theme-swatch-btn" data-theme-id="sorbet">
+          <div class="theme-swatch-preview">
+            <span style="background-color: #F8F6F0;"></span>
+            <span style="background-color: #EFECE2;"></span>
+            <span style="background-color: #557A60;"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <p class="font-heading font-bold text-sm">10. Sorbet</p>
+              <svg class="theme-check-icon w-4 h-4 hidden" style="color: var(--accent-primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-[11px] opacity-75 truncate">Browns & pastel green</p>
+          </div>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

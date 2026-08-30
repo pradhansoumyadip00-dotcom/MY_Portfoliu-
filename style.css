@@ -1,0 +1,770 @@
+/* ==========================================================================
+   Soumyadip Pradhan - 10 Curated Luxury Color Themes with Glowing Text Aura
+   Ink Wash • Neutral Elegance • Jade Pebble • Woodland • Driftwood Pearl
+   Graphite • Urban Slate • Pearl • Vichy • Sorbet
+   ========================================================================== */
+
+:root {
+  /* Default: Pearl Theme (Theme 8) */
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F4EFEB;
+  --bg-card: #FFFFFF;
+  --text-primary: #1C1917;
+  --text-secondary: #68625B;
+  --border-subtle: #EAE5DE;
+  --border-card-hover: #D3C9BE;
+  --accent-primary: #6E327B;
+  --accent-hover: #5A2665;
+  --accent-tint: #F3E8F5;
+  --accent-tint-border: #E5CEE9;
+  --accent-text: #6E327B;
+  --accent-glow: rgba(110, 50, 123, 0.38);
+  --accent-glow-subtle: rgba(110, 50, 123, 0.18);
+  --nav-bg: rgba(250, 248, 245, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(28, 25, 23, 0.03), 0 10px 25px -4px rgba(28, 25, 23, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(28, 25, 23, 0.12), 0 8px 18px -2px rgba(110, 50, 123, 0.15);
+}
+
+/* 1. Ink wash */
+[data-theme="ink-wash"] {
+  --bg-primary: #F8F9FA;
+  --bg-secondary: #EEF0F2;
+  --bg-card: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --border-subtle: #E2E5E9;
+  --border-card-hover: #C5CBD3;
+  --accent-primary: #1F2937;
+  --accent-hover: #111827;
+  --accent-tint: #E5E7EB;
+  --accent-tint-border: #D1D5DB;
+  --accent-text: #111827;
+  --accent-glow: rgba(31, 41, 55, 0.35);
+  --accent-glow-subtle: rgba(31, 41, 55, 0.16);
+  --nav-bg: rgba(248, 249, 250, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(17, 24, 39, 0.03), 0 10px 25px -4px rgba(17, 24, 39, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(17, 24, 39, 0.14);
+}
+
+/* 2. Neutral elegance */
+[data-theme="neutral-elegance"] {
+  --bg-primary: #F7F4EE;
+  --bg-secondary: #EFEAE0;
+  --bg-card: #FFFFFF;
+  --text-primary: #28211E;
+  --text-secondary: #6B6055;
+  --border-subtle: #E4DCCF;
+  --border-card-hover: #C8BEAF;
+  --accent-primary: #8C5E39;
+  --accent-hover: #734B2B;
+  --accent-tint: #F4ECE1;
+  --accent-tint-border: #E8D8C3;
+  --accent-text: #734B2B;
+  --accent-glow: rgba(140, 94, 57, 0.38);
+  --accent-glow-subtle: rgba(140, 94, 57, 0.18);
+  --nav-bg: rgba(247, 244, 238, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(40, 33, 30, 0.03), 0 10px 25px -4px rgba(40, 33, 30, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(40, 33, 30, 0.12);
+}
+
+/* 3. Jade pebble morning */
+[data-theme="jade-pebble"] {
+  --bg-primary: #F2F8F5;
+  --bg-secondary: #E4F0EB;
+  --bg-card: #FFFFFF;
+  --text-primary: #142C23;
+  --text-secondary: #47665B;
+  --border-subtle: #D1E3DC;
+  --border-card-hover: #ADCAC0;
+  --accent-primary: #2D6A4F;
+  --accent-hover: #1E523C;
+  --accent-tint: #E2F1EB;
+  --accent-tint-border: #C8E3D7;
+  --accent-text: #1E523C;
+  --accent-glow: rgba(45, 106, 79, 0.38);
+  --accent-glow-subtle: rgba(45, 106, 79, 0.18);
+  --nav-bg: rgba(242, 248, 245, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(20, 44, 35, 0.03), 0 10px 25px -4px rgba(20, 44, 35, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(20, 44, 35, 0.12);
+}
+
+/* 4. Woodland */
+[data-theme="woodland"] {
+  --bg-primary: #F6F3EE;
+  --bg-secondary: #ECE6DC;
+  --bg-card: #FFFFFF;
+  --text-primary: #2B231B;
+  --text-secondary: #6E6254;
+  --border-subtle: #E2D8CA;
+  --border-card-hover: #C6B9A7;
+  --accent-primary: #6B8E23;
+  --accent-hover: #55701B;
+  --accent-tint: #F1F5E4;
+  --accent-tint-border: #DEE8C5;
+  --accent-text: #496216;
+  --accent-glow: rgba(107, 142, 35, 0.38);
+  --accent-glow-subtle: rgba(107, 142, 35, 0.18);
+  --nav-bg: rgba(246, 243, 238, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(43, 35, 27, 0.03), 0 10px 25px -4px rgba(43, 35, 27, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(43, 35, 27, 0.12);
+}
+
+/* 5. Driftwood pearl morning */
+[data-theme="driftwood-pearl"] {
+  --bg-primary: #F7F4F5;
+  --bg-secondary: #EEE7EA;
+  --bg-card: #FFFFFF;
+  --text-primary: #2B1F23;
+  --text-secondary: #6E5D63;
+  --border-subtle: #E5D9DF;
+  --border-card-hover: #CCBCC4;
+  --accent-primary: #A65B6E;
+  --accent-hover: #8F4659;
+  --accent-tint: #F7E9ED;
+  --accent-tint-border: #ECCDD6;
+  --accent-text: #8F4659;
+  --accent-glow: rgba(166, 91, 110, 0.38);
+  --accent-glow-subtle: rgba(166, 91, 110, 0.18);
+  --nav-bg: rgba(247, 244, 245, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(43, 31, 35, 0.03), 0 10px 25px -4px rgba(43, 31, 35, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(43, 31, 35, 0.12);
+}
+
+/* 6. Graphite */
+[data-theme="graphite"] {
+  --bg-primary: #F2F5F8;
+  --bg-secondary: #E5ECF2;
+  --bg-card: #FFFFFF;
+  --text-primary: #182230;
+  --text-secondary: #516277;
+  --border-subtle: #D3DEEA;
+  --border-card-hover: #B0C1D3;
+  --accent-primary: #2E5B88;
+  --accent-hover: #204467;
+  --accent-tint: #E2EDF7;
+  --accent-tint-border: #C6DBEE;
+  --accent-text: #204467;
+  --accent-glow: rgba(46, 91, 136, 0.38);
+  --accent-glow-subtle: rgba(46, 91, 136, 0.18);
+  --nav-bg: rgba(242, 245, 248, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(24, 34, 48, 0.03), 0 10px 25px -4px rgba(24, 34, 48, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(24, 34, 48, 0.12);
+}
+
+/* 7. Urban slate */
+[data-theme="urban-slate"] {
+  --bg-primary: #F0F2F5;
+  --bg-secondary: #E3E7ED;
+  --bg-card: #FFFFFF;
+  --text-primary: #1E252D;
+  --text-secondary: #576371;
+  --border-subtle: #D6DDE5;
+  --border-card-hover: #B6C2CE;
+  --accent-primary: #364F6B;
+  --accent-hover: #283D54;
+  --accent-tint: #E2EAF2;
+  --accent-tint-border: #C8D6E4;
+  --accent-text: #283D54;
+  --accent-glow: rgba(54, 79, 107, 0.38);
+  --accent-glow-subtle: rgba(54, 79, 107, 0.18);
+  --nav-bg: rgba(240, 242, 245, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(30, 37, 45, 0.03), 0 10px 25px -4px rgba(30, 37, 45, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(30, 37, 45, 0.12);
+}
+
+/* 8. Pearl */
+[data-theme="pearl"] {
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F4EFEB;
+  --bg-card: #FFFFFF;
+  --text-primary: #1C1917;
+  --text-secondary: #68625B;
+  --border-subtle: #EAE5DE;
+  --border-card-hover: #D3C9BE;
+  --accent-primary: #6E327B;
+  --accent-hover: #5A2665;
+  --accent-tint: #F3E8F5;
+  --accent-tint-border: #E5CEE9;
+  --accent-text: #6E327B;
+  --accent-glow: rgba(110, 50, 123, 0.38);
+  --accent-glow-subtle: rgba(110, 50, 123, 0.18);
+  --nav-bg: rgba(250, 248, 245, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(28, 25, 23, 0.03), 0 10px 25px -4px rgba(28, 25, 23, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(28, 25, 23, 0.12);
+}
+
+/* 9. Vichy */
+[data-theme="vichy"] {
+  --bg-primary: #F2F7F8;
+  --bg-secondary: #E3EFF2;
+  --bg-card: #FFFFFF;
+  --text-primary: #13262E;
+  --text-secondary: #496570;
+  --border-subtle: #D1E4EB;
+  --border-card-hover: #A8CAD6;
+  --accent-primary: #0E8388;
+  --accent-hover: #0B6A6E;
+  --accent-tint: #E0F4F5;
+  --accent-tint-border: #BFE9EB;
+  --accent-text: #0B6A6E;
+  --accent-glow: rgba(14, 131, 136, 0.38);
+  --accent-glow-subtle: rgba(14, 131, 136, 0.18);
+  --nav-bg: rgba(242, 247, 248, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(19, 38, 46, 0.03), 0 10px 25px -4px rgba(19, 38, 46, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(19, 38, 46, 0.12);
+}
+
+/* 10. Sorbet */
+[data-theme="sorbet"] {
+  --bg-primary: #F8F6F0;
+  --bg-secondary: #EFECE2;
+  --bg-card: #FFFFFF;
+  --text-primary: #2C2520;
+  --text-secondary: #6A635B;
+  --border-subtle: #E5E0D5;
+  --border-card-hover: #C9C1B2;
+  --accent-primary: #557A60;
+  --accent-hover: #42634B;
+  --accent-tint: #E6F0E9;
+  --accent-tint-border: #CDDFD2;
+  --accent-text: #3C5B45;
+  --accent-glow: rgba(85, 122, 96, 0.38);
+  --accent-glow-subtle: rgba(85, 122, 96, 0.18);
+  --nav-bg: rgba(248, 246, 240, 0.92);
+  --btn-text: #FFFFFF;
+  --shadow-subtle: 0 4px 20px -2px rgba(44, 37, 32, 0.03), 0 10px 25px -4px rgba(44, 37, 32, 0.04);
+  --shadow-hover: 0 18px 40px -6px rgba(44, 37, 32, 0.12);
+}
+
+/* Base Styles using Variables */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-card-hover);
+}
+
+/* ----------------------------------------------------
+   Radiant Heading Aura & Glow Styles
+----------------------------------------------------- */
+
+.heading-aura {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-primary) 65%, var(--accent-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px var(--accent-glow-subtle));
+  transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
+}
+
+.heading-aura:hover {
+  filter: drop-shadow(0 4px 22px var(--accent-glow));
+  transform: translateY(-1px);
+}
+
+.heading-halo {
+  position: relative;
+}
+
+.heading-halo::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, var(--accent-tint) 0%, transparent 70%);
+  transform: translate(-30%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+/* ----------------------------------------------------
+   Advanced Animations & Keyframes
+----------------------------------------------------- */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-0.8deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(110, 50, 123, 0.4);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(110, 50, 123, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(110, 50, 123, 0);
+  }
+}
+
+@keyframes timeline-travel {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes border-beam {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-reverse 6s ease-in-out 1.5s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4.5s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* About Me Animated Glowing Border Beam Card */
+.about-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.about-hero-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, var(--accent-primary) 60deg, transparent 120deg);
+  animation: border-beam 6s linear infinite;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-hero-card-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 1.45rem;
+  background: var(--bg-card);
+}
+
+/* Interactive Spotlight Card */
+.spotlight-card {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.4), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Traveling light beam on vertical timeline */
+.timeline-laser-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.25rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--border-subtle) 0%, var(--accent-primary) 50%, var(--border-subtle) 100%);
+}
+
+.timeline-laser-pulse {
+  position: absolute;
+  left: -2px;
+  width: 6px;
+  height: 48px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent, var(--accent-primary), transparent);
+  box-shadow: 0 0 12px var(--accent-primary);
+  animation: timeline-travel 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Timeline milestone node pulsing ring */
+.timeline-milestone-node {
+  animation: pulse-ring 3s infinite;
+}
+
+/* Dynamic Classes using Variables */
+.dynamic-bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.dynamic-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.dynamic-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
+}
+
+.dynamic-card:hover {
+  border-color: var(--border-card-hover);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.dynamic-nav {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dynamic-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--btn-text);
+  font-weight: 600;
+  border-radius: 0.625rem;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dynamic-btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -2px rgba(0, 0, 0, 0.22);
+}
+
+.dynamic-btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  border-radius: 0.625rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dynamic-btn-secondary:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dynamic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--accent-tint);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-tint-border);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dynamic-badge:hover {
+  transform: scale(1.04);
+}
+
+.dynamic-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dynamic-skill-chip:hover {
+  background-color: var(--accent-tint);
+  border-color: var(--accent-tint-border);
+  color: var(--accent-text);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.08);
+}
+
+/* Portrait Card with Seamless Background Blend & Ambient Gradient */
+.portrait-container {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, var(--accent-tint) 0%, var(--bg-secondary) 100%);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portrait-container:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: var(--shadow-hover);
+}
+
+.portrait-container img {
+  mix-blend-mode: normal;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portrait-container:hover img {
+  transform: scale(1.04);
+}
+
+/* ----------------------------------------------------
+   AI Chatbot Drawer & Widget Styles
+----------------------------------------------------- */
+
+#chatbot-window {
+  transform-origin: bottom right;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-bubble-bot {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+}
+
+.chat-bubble-user {
+  background-color: var(--accent-primary);
+  color: var(--btn-text);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  animation: bounce-subtle 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Theme Swatch Item in Modal */
+.theme-swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.875rem;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  text-align: left;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  width: 100%;
+}
+
+.theme-swatch-btn:hover {
+  border-color: var(--border-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.theme-swatch-btn.active-theme {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-tint);
+}
+
+.theme-swatch-preview {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.theme-swatch-preview span {
+  flex: 1;
+  height: 100%;
+}
+
+/* Reveal on Scroll with Stagger */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toast Notification */
+#toast {
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-float,
+  .animate-float-delayed,
+  .animate-pulse-glow,
+  .animate-pulse-dot,
+  .timeline-laser-pulse,
+  .timeline-milestone-node,
+  .about-hero-card::before,
+  .heading-aura {
+    animation: none !important;
+    filter: none !important;
+  }
+  .dynamic-card:hover,
+  .dynamic-skill-chip:hover,
+  .dynamic-btn-primary:hover,
+  .dynamic-btn-secondary:hover,
+  .portrait-container:hover {
+    transform: none !important;
+  }
+}
