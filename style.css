@@ -271,6 +271,16 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+
+  /* GPU-Accelerated Virtualization for Smooth Scrolling */
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 750px;
+  }
+
+  #home {
+    content-visibility: visible !important;
+  }
 }
 
 /* Custom Minimal Scrollbar */
@@ -436,32 +446,102 @@
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
-/* About Me Animated Glowing Border Beam Card */
-.about-hero-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.5rem;
+/* ----------------------------------------------------
+   Animated Border Light Rope ("রশি") / Traveling Border Beam
+   Dynamically adapts to each of the 10 luxury theme palettes!
+----------------------------------------------------- */
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-.about-hero-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, var(--accent-primary) 60deg, transparent 120deg);
-  animation: border-beam 6s linear infinite;
-  opacity: 0.25;
-  pointer-events: none;
-  z-index: 0;
+@keyframes border-rope-travel {
+  0% {
+    --beam-angle: 0deg;
+  }
+  100% {
+    --beam-angle: 360deg;
+  }
+}
+
+/* Base Border Beam Card - Hardware Accelerated */
+.border-beam-card {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 2px solid transparent !important;
+  background: 
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    conic-gradient(from var(--beam-angle, 0deg) at 50% 50%, 
+      var(--border-subtle) 0deg, 
+      var(--border-subtle) 220deg, 
+      var(--accent-glow-subtle) 270deg, 
+      var(--accent-primary) 320deg, 
+      #ffffff 345deg, 
+      var(--accent-hover) 355deg, 
+      var(--border-subtle) 360deg
+    ) border-box !important;
+  animation: border-rope-travel 6s linear infinite;
+  animation-play-state: paused; /* Activated via IntersectionObserver when scrolled into view */
+  box-shadow: var(--shadow-subtle), 0 0 16px -4px var(--accent-glow-subtle);
+  transform: translateZ(0);
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.border-beam-card:hover {
+  transform: translateY(-5px) translateZ(0);
+  box-shadow: var(--shadow-hover), 0 0 26px -2px var(--accent-glow);
+}
+
+/* Staggered animation timings for varied visual organic rhythm */
+.beam-speed-1 {
+  animation-duration: 5.2s;
+}
+
+.beam-speed-2 {
+  animation-duration: 6.8s;
+  animation-delay: -2s;
+}
+
+.beam-speed-3 {
+  animation-duration: 7.6s;
+  animation-delay: -4s;
+}
+
+/* About Me Animated Outer Card Frame */
+.about-hero-card {
+  position: relative;
+  border-radius: 1.5rem;
 }
 
 .about-hero-card-inner {
   position: relative;
-  z-index: 1;
-  border-radius: 1.45rem;
-  background: var(--bg-card);
+  border-radius: 1.4rem;
+}
+
+/* About Tab 3D AI Images Transition */
+.about-tab-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.about-tab-img.active {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.about-tab-img.hidden-img {
+  opacity: 0 !important;
+  transform: scale(0.92) !important;
+  pointer-events: none !important;
 }
 
 /* Interactive Spotlight Card */
@@ -542,35 +622,287 @@
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* ----------------------------------------------------
+   Fiery Flame Aura ("আগুনের মতন আভা") Animation for Buttons
+   Pulsates and undulates with theme-matched radiant flame glow!
+----------------------------------------------------- */
+
+@keyframes flame-aura-glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 12px 1px var(--accent-glow),
+      0 4px 12px -2px rgba(0, 0, 0, 0.15);
+  }
+  50% {
+    box-shadow: 
+      0 -2px 18px 3px var(--accent-glow),
+      0 0 28px 4px var(--accent-glow-subtle),
+      0 5px 16px -2px rgba(0, 0, 0, 0.22);
+  }
+}
+
+@keyframes flame-shimmer-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-22deg);
+  }
+  40%, 100% {
+    transform: translateX(250%) skewX(-22deg);
+  }
+}
+
 .dynamic-btn-primary {
+  position: relative;
   background-color: var(--accent-primary);
   color: var(--btn-text);
   font-weight: 600;
   border-radius: 0.625rem;
-  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.15);
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  isolation: isolate;
+  animation: flame-aura-glow 3.2s ease-in-out infinite;
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.dynamic-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
+  transform: translateX(-150%) skewX(-22deg);
+  animation: flame-shimmer-sweep 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .dynamic-btn-primary:hover {
   background-color: var(--accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px -2px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2.5px) scale(1.02);
+  box-shadow: 
+    0 -4px 28px 6px var(--accent-glow),
+    0 0 46px 10px var(--accent-glow-subtle),
+    0 0 14px 2px rgba(255, 255, 255, 0.65);
 }
 
 .dynamic-btn-secondary {
+  position: relative;
   background-color: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   font-weight: 600;
   border-radius: 0.625rem;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
 .dynamic-btn-secondary:hover {
   background-color: var(--bg-secondary);
-  border-color: var(--border-card-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: var(--accent-primary);
+  transform: translateY(-2.5px) scale(1.02);
+  box-shadow: 
+    0 0 20px 3px var(--accent-glow),
+    0 0 34px 5px var(--accent-glow-subtle);
+}
+
+/* ----------------------------------------------------
+   Crystalline Ambient Shimmer & Sparkle ("Crystal চকচক ঝকঝক")
+   GPU-Optimized & Hardware Accelerated for Silky Smooth 60FPS
+----------------------------------------------------- */
+.crystal-background-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+.crystal-facet-orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.28;
+  pointer-events: none;
+  will-change: transform;
+  animation: crystal-facet-shift 22s ease-in-out infinite alternate;
+}
+
+.crystal-facet-1 {
+  top: -10%;
+  left: 15%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle at 50% 50%, var(--accent-tint) 0%, transparent 65%);
+  animation-duration: 20s;
+}
+
+.crystal-facet-2 {
+  bottom: -15%;
+  right: 10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle at 50% 50%, var(--accent-glow-subtle) 0%, transparent 65%);
+  animation-duration: 24s;
+  animation-delay: -5s;
+}
+
+.crystal-facet-3 {
+  top: 45%;
+  left: -10%;
+  width: 35vw;
+  height: 35vw;
+  background: radial-gradient(circle at 50% 50%, var(--accent-tint) 0%, transparent 65%);
+  animation-duration: 16s;
+  animation-delay: -10s;
+}
+
+@keyframes crystal-facet-shift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(30px, -20px, 0) scale(1.08) rotate(45deg);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(-20px, 30px, 0) scale(0.95) rotate(90deg);
+    opacity: 0.24;
+  }
+}
+
+/* Crystalline Sparkles ("চকচক ঝকঝক") */
+.crystal-sparkle {
+  position: absolute;
+  pointer-events: none;
+  color: var(--accent-primary);
+  animation: crystal-twinkle 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes crystal-twinkle {
+  0%, 100% {
+    opacity: 0.08;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+/* ----------------------------------------------------
+   Shattered Glass & Fracture Crack Animation ("কাঁচ ভাঙা আঁচ")
+   Fine glass crack veins, spiderweb fractures, and traveling prismatic refractions!
+----------------------------------------------------- */
+.glass-fracture-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-crack-base {
+  stroke: var(--border-subtle);
+  stroke-width: 1.1;
+  fill: none;
+  opacity: 0.38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.4s ease;
+}
+
+.glass-crack-hairline {
+  stroke: var(--border-subtle);
+  stroke-width: 0.75;
+  fill: none;
+  opacity: 0.28;
+  stroke-linecap: round;
+  transition: stroke 0.4s ease;
+}
+
+.glass-crack-pulse {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120 750;
+  animation: glass-pulse-flow 9s linear infinite;
+  transition: stroke 0.4s ease;
+}
+
+.glass-crack-pulse-alt {
+  fill: none;
+  stroke: var(--accent-hover);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100 650;
+  animation: glass-pulse-flow 12s linear infinite reverse;
+  animation-delay: -3.5s;
+  transition: stroke 0.4s ease;
+}
+
+@keyframes glass-pulse-flow {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0.15;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.15;
+  }
+}
+
+.glass-shard-facet {
+  fill: var(--accent-tint);
+  opacity: 0.035;
+  transition: fill 0.4s ease, opacity 0.5s ease;
+  animation: shard-shimmer 7s ease-in-out infinite alternate;
+}
+
+@keyframes shard-shimmer {
+  0% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.085;
+  }
+  100% {
+    opacity: 0.03;
+  }
+}
+
+.glass-epicenter-ring {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 1.2;
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: epicenter-breathe 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes epicenter-breathe {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0.55;
+  }
 }
 
 .dynamic-badge {
@@ -738,6 +1070,118 @@
   opacity: 1;
 }
 
+/* --------------------------------------------------------------------------
+   Certificate & Resume Showcase Styles
+   -------------------------------------------------------------------------- */
+.cert-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1.25rem;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.cert-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-hover);
+}
+
+.cert-preview-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, var(--accent-tint) 0%, var(--bg-secondary) 100%);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cert-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.cert-preview-frame:hover .cert-preview-img {
+  transform: scale(1.05);
+}
+
+.cert-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+.cert-preview-frame:hover .cert-preview-overlay {
+  opacity: 1;
+}
+
+/* Resume Showcase Frame */
+.resume-preview-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.35;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--border-subtle);
+  background: var(--bg-card);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.resume-preview-frame:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 25px 50px -12px var(--accent-glow), 0 0 0 1.5px var(--accent-primary);
+}
+
+.resume-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s ease;
+}
+
+.resume-preview-frame:hover .resume-preview-img {
+  transform: scale(1.02);
+}
+
+/* Universal Document Lightbox Modal */
+#doc-modal {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#doc-modal.active {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#doc-modal-content {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+#doc-modal.active #doc-modal-content {
+  transform: scale(1) translateY(0) !important;
+  opacity: 1 !important;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html, body {
@@ -764,7 +1208,11 @@
   .dynamic-skill-chip:hover,
   .dynamic-btn-primary:hover,
   .dynamic-btn-secondary:hover,
-  .portrait-container:hover {
+  .portrait-container:hover,
+  .cert-card:hover,
+  .cert-preview-frame:hover .cert-preview-img,
+  .resume-preview-frame:hover {
     transform: none !important;
   }
 }
+

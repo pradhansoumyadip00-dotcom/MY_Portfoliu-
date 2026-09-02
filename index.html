@@ -38,7 +38,113 @@
   <!-- Custom Stylesheet with 10 Themes & Rich Animations -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="antialiased flex flex-col min-h-screen">
+<body class="antialiased flex flex-col min-h-screen relative">
+
+  <!-- Fixed Ambient Crystalline Shimmer, Sparkles & Shattered Glass Fractures ("Crystal ও কাঁচ ভাঙা আঁচ") -->
+  <div class="crystal-background-canvas pointer-events-none" aria-hidden="true">
+    <!-- Crystalline Facet Prisms with Theme-Synced Caustics -->
+    <div class="crystal-facet-orb crystal-facet-1"></div>
+    <div class="crystal-facet-orb crystal-facet-2"></div>
+    <div class="crystal-facet-orb crystal-facet-3"></div>
+
+    <!-- Shattered Glass / Fractured Crystal Network SVG ("কাঁচ ভাঙা আঁচ") -->
+    <svg class="glass-fracture-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <!-- Glass Shard Gradient -->
+        <linearGradient id="glass-shard-1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.12" />
+          <stop offset="60%" stop-color="var(--accent-tint)" stop-opacity="0.04" />
+          <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="glass-shard-2" x1="100%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="var(--accent-hover)" stop-opacity="0.1" />
+          <stop offset="50%" stop-color="var(--accent-tint)" stop-opacity="0.03" />
+          <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Glass Facet Shard Polygons (Light refracting through fractured pieces) -->
+      <polygon points="380,290 310,210 470,200" class="glass-shard-facet" fill="url(#glass-shard-1)" />
+      <polygon points="380,290 470,200 460,370" class="glass-shard-facet" fill="url(#glass-shard-2)" style="animation-delay: -2s;" />
+      <polygon points="380,290 460,370 420,440" class="glass-shard-facet" fill="url(#glass-shard-1)" style="animation-delay: -4s;" />
+      <polygon points="380,290 300,390 310,210" class="glass-shard-facet" fill="url(#glass-shard-2)" style="animation-delay: -1s;" />
+      
+      <polygon points="1520,670 1380,560 1580,510" class="glass-shard-facet" fill="url(#glass-shard-1)" style="animation-delay: -3s;" />
+      <polygon points="1520,670 1650,570 1600,790" class="glass-shard-facet" fill="url(#glass-shard-2)" style="animation-delay: -5s;" />
+      <polygon points="1520,670 1400,780 1260,890" class="glass-shard-facet" fill="url(#glass-shard-1)" style="animation-delay: -2.5s;" />
+
+      <!-- Concentric Glass Spiderweb Fracture Chords (কাঁচ ভাঙা রিং ও জাল) -->
+      <path d="M 270,180 L 380,150 L 510,160 L 520,290 L 480,410 L 350,440 L 250,340 Z" class="glass-crack-base" stroke-dasharray="8 6" />
+      <path d="M 180,120 L 390,70 L 640,110 L 680,380 L 570,550 L 320,530 L 160,420 Z" class="glass-crack-base" opacity="0.25" stroke-dasharray="14 10" />
+
+      <path d="M 1420,510 L 1590,470 L 1700,530 L 1710,720 L 1570,830 L 1380,810 L 1340,650 Z" class="glass-crack-base" stroke-dasharray="10 8" />
+      <path d="M 1300,430 L 1630,370 L 1810,480 L 1800,860 L 1550,960 L 1280,880 L 1210,630 Z" class="glass-crack-base" opacity="0.22" stroke-dasharray="16 12" />
+
+      <!-- Primary Glass Fracture Crack Lines (Static Base Veins) -->
+      <!-- Shatter Impact 1 (Top Left Region) -->
+      <path d="M 380,290 L 310,210 L 210,160 L 90,120 L 0,100" class="glass-crack-base" />
+      <path d="M 380,290 L 470,200 L 610,140 L 790,80 L 980,40" class="glass-crack-base" />
+      <path d="M 380,290 L 300,390 L 190,490 L 90,600 L 0,670" class="glass-crack-base" />
+      <path d="M 380,290 L 460,370 L 620,470 L 780,560 L 950,620" class="glass-crack-base" />
+      <path d="M 380,290 L 420,440 L 480,610 L 530,790 L 560,1080" class="glass-crack-base" />
+
+      <!-- Shatter Impact 2 (Bottom Right Region) -->
+      <path d="M 1520,670 L 1650,570 L 1780,480 L 1920,430" class="glass-crack-base" />
+      <path d="M 1520,670 L 1380,560 L 1220,480 L 1050,420 L 890,390" class="glass-crack-base" />
+      <path d="M 1520,670 L 1600,790 L 1710,910 L 1840,1020 L 1920,1080" class="glass-crack-base" />
+      <path d="M 1520,670 L 1400,780 L 1260,890 L 1110,990 L 990,1080" class="glass-crack-base" />
+      <path d="M 1520,670 L 1580,510 L 1620,340 L 1660,170 L 1700,0" class="glass-crack-base" />
+
+      <!-- Transverse Connecting Seams (Cross-Screen Glass Fractures) -->
+      <path d="M 980,40 L 1180,180 L 1400,280 L 1620,340" class="glass-crack-base" />
+      <path d="M 950,620 L 1050,420 L 1220,480" class="glass-crack-base" />
+      <path d="M 780,560 L 910,690 L 1080,780 L 1260,890" class="glass-crack-base" />
+      <path d="M 480,610 L 680,740 L 890,820 L 1110,990" class="glass-crack-base" />
+
+      <!-- Hairline Secondary Scratches ("কাঁচের আঁচ") -->
+      <path d="M 310,210 L 330,170 M 210,160 L 230,120 M 470,200 L 510,170 M 610,140 L 630,90" class="glass-crack-hairline" />
+      <path d="M 300,390 L 260,430 M 190,490 L 170,540 M 460,370 L 500,390 M 620,470 L 660,450" class="glass-crack-hairline" />
+      <path d="M 1380,560 L 1350,510 M 1220,480 L 1190,530 M 1650,570 L 1690,530 M 1780,480 L 1810,440" class="glass-crack-hairline" />
+      <path d="M 1400,780 L 1430,830 M 1260,890 L 1220,930 M 1600,790 L 1640,820 M 1710,910 L 1750,940" class="glass-crack-hairline" />
+      <path d="M 780,560 L 790,520 M 910,690 L 940,670 M 1080,780 L 1090,830 M 1400,280 L 1430,240" class="glass-crack-hairline" />
+
+      <!-- Animated Light Pulses Gliding along the Cracks (Glass Refraction Beams) -->
+      <path d="M 0,100 L 90,120 L 210,160 L 310,210 L 380,290 L 470,200 L 610,140 L 790,80 L 980,40 L 1180,180 L 1400,280 L 1620,340 L 1580,510 L 1520,670" class="glass-crack-pulse" />
+      <path d="M 0,670 L 90,600 L 190,490 L 300,390 L 380,290 L 460,370 L 620,470 L 780,560 L 910,690 L 1080,780 L 1260,890 L 1400,780 L 1520,670 L 1650,570 L 1780,480 L 1920,430" class="glass-crack-pulse-alt" />
+      <path d="M 1920,1080 L 1840,1020 L 1710,910 L 1600,790 L 1520,670 L 1380,560 L 1220,480 L 1050,420 L 950,620 L 780,560" class="glass-crack-pulse" style="animation-delay: -5s;" />
+      <path d="M 560,1080 L 530,790 L 480,610 L 680,740 L 890,820 L 1110,990 L 1260,890 L 1520,670" class="glass-crack-pulse-alt" style="animation-delay: -8s;" />
+
+      <!-- Epicenter Impact Breathing Rings -->
+      <circle cx="380" cy="290" r="14" class="glass-epicenter-ring" />
+      <circle cx="380" cy="290" r="3" fill="var(--accent-primary)" opacity="0.6" />
+      
+      <circle cx="1520" cy="670" r="14" class="glass-epicenter-ring" style="animation-delay: -2s;" />
+      <circle cx="1520" cy="670" r="3" fill="var(--accent-primary)" opacity="0.6" />
+    </svg>
+
+    <!-- Crystal Sparkles (✨ 4-Point Prismatic Diamond Stars) -->
+    <svg class="crystal-sparkle w-4 h-4" style="top: 14%; left: 10%; animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+    <svg class="crystal-sparkle w-5 h-5" style="top: 22%; right: 14%; animation-delay: 1.4s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+    <svg class="crystal-sparkle w-3.5 h-3.5" style="top: 48%; left: 6%; animation-delay: 2.2s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+    <svg class="crystal-sparkle w-4 h-4" style="top: 62%; right: 8%; animation-delay: 0.8s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+    <svg class="crystal-sparkle w-5 h-5" style="top: 84%; left: 18%; animation-delay: 2.9s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+    <svg class="crystal-sparkle w-3.5 h-3.5" style="top: 92%; right: 24%; animation-delay: 1.9s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+    <svg class="crystal-sparkle w-4.5 h-4.5" style="top: 36%; left: 48%; animation-delay: 3.5s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+    </svg>
+  </div>
 
   <!-- Toast Notification Container -->
   <div id="toast" class="fixed bottom-6 left-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl dynamic-card shadow-2xl border backdrop-blur-xl">
@@ -66,30 +172,43 @@
 
       <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center gap-1 dynamic-card !p-1.5 !rounded-full shadow-sm" aria-label="Primary Navigation">
-        <a href="#home" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Home</a>
-        <a href="#about" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">About</a>
-        <a href="#projects" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Projects</a>
-        <a href="#education" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Education</a>
-        <a href="#skills" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Skills</a>
-        <a href="#contact" class="desktop-nav-link nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all">Contact</a>
+        <a href="#home" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Home</a>
+        <a href="#about" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">About</a>
+        <a href="#projects" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Projects</a>
+        <a href="#certifications" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Certifications</a>
+        <a href="#resume" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Resume</a>
+        <a href="#education" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Education</a>
+        <a href="#skills" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Skills</a>
+        <a href="#contact" class="desktop-nav-link nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all">Contact</a>
       </nav>
 
       <!-- Desktop Palette Studio Trigger & Contact CTA -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2 lg:gap-3">
         <!-- Palette Switcher Button -->
         <button 
           type="button" 
-          class="open-palette-btn dynamic-btn-secondary px-3.5 py-2 text-xs font-semibold flex items-center gap-2 cursor-pointer focus:outline-none hover:scale-105 transition-transform" 
+          class="open-palette-btn dynamic-btn-secondary px-3 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer focus:outline-none hover:scale-105 transition-transform" 
           aria-label="Open Theme Palette Studio"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 014-4h4a4 4 0 014 4v1a3 3 0 01-3 3H7zm11-14a4 4 0 11-8 0 4 4 0 018 0zm2 10a2 2 0 100-4 2 2 0 000 4z" />
           </svg>
-          <span>Theme:</span>
+          <span class="hidden lg:inline">Theme:</span>
           <span class="current-theme-label font-bold">Pearl</span>
         </button>
 
-        <a href="#contact" class="dynamic-btn-primary px-5 py-2 inline-block text-sm focus:outline-none hover:scale-105 transition-transform">
+        <!-- CV Download / View Trigger -->
+        <a 
+          href="CV/Soumyadip_Pradhan_Resume.pdf" 
+          download="Soumyadip_Pradhan_Resume.pdf" 
+          class="dynamic-btn-secondary px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 hover:scale-105 transition-transform"
+          title="Download Soumyadip's Resume (PDF)"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>CV</span>
+        </a>
+
+        <a href="#contact" class="dynamic-btn-primary px-4 py-2 inline-block text-xs lg:text-sm focus:outline-none hover:scale-105 transition-transform">
           Get in Touch
         </a>
       </div>
@@ -131,11 +250,21 @@
         <a href="#home" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Home</a>
         <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">About</a>
         <a href="#projects" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Projects</a>
+        <a href="#certifications" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Certifications</a>
+        <a href="#resume" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Resume</a>
         <a href="#education" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Education</a>
         <a href="#skills" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Skills</a>
         <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-lg text-base font-medium hover:opacity-80 transition-colors">Contact</a>
       </nav>
       <div class="mt-4 pt-4 border-t border-[var(--border-subtle)] space-y-2">
+        <a 
+          href="CV/Soumyadip_Pradhan_Resume.pdf" 
+          download="Soumyadip_Pradhan_Resume.pdf" 
+          class="dynamic-btn-secondary w-full py-2.5 px-4 text-center text-sm font-semibold flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Download Resume (PDF)</span>
+        </a>
         <button type="button" class="open-palette-btn dynamic-btn-secondary w-full py-2.5 px-4 text-center text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
           <span>🎨 Color Palette (<span class="current-theme-label">Pearl</span>)</span>
         </button>
@@ -187,22 +316,43 @@
             </p>
 
             <!-- CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-6">
+            <div class="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-6">
               <a href="#projects" class="dynamic-btn-primary w-full sm:w-auto px-6 py-3 text-center focus:outline-none flex items-center justify-center gap-2">
                 <span>View My Work</span>
                 <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </a>
-              <a href="#contact" class="dynamic-btn-secondary w-full sm:w-auto px-6 py-3 text-center focus:outline-none flex items-center justify-center gap-2">
-                <span>Contact Me</span>
+              <a 
+                href="CV/Soumyadip_Pradhan_Resume.pdf" 
+                download="Soumyadip_Pradhan_Resume.pdf"
+                class="dynamic-btn-secondary w-full sm:w-auto px-5 py-3 text-center focus:outline-none flex items-center justify-center gap-2 hover:scale-105 transition-transform"
+                title="Download Official Resume PDF"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Download CV</span>
+              </a>
+              <a href="#certifications" class="dynamic-btn-secondary w-full sm:w-auto px-5 py-3 text-center focus:outline-none flex items-center justify-center gap-2 hover:scale-105 transition-transform">
+                <span>Certifications</span>
               </a>
             </div>
 
-            <!-- Quick Connect Chip (Click to Copy real email) -->
-            <div class="flex items-center gap-3 pt-2">
-              <span class="text-xs font-semibold uppercase tracking-wider opacity-60">Connect:</span>
-              <button type="button" class="copy-email-trigger dynamic-skill-chip !py-1.5 !px-3 !text-xs cursor-pointer" aria-label="Copy Email">
+            <!-- Quick Connect Chips & Competitive Programming Links -->
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <span class="text-xs font-semibold uppercase tracking-wider opacity-60 mr-1">Connect:</span>
+              <button type="button" class="copy-email-trigger dynamic-skill-chip !py-1.5 !px-3 !text-xs cursor-pointer hover:scale-105 transition-transform" aria-label="Copy Email">
                 <span>✉ Copy Email</span>
               </button>
+              <a href="https://leetcode.com/u/Soumyadip_pradhan/" target="_blank" rel="noopener noreferrer" class="dynamic-skill-chip !py-1.5 !px-3 !text-xs hover:scale-105 transition-transform flex items-center gap-1.5" title="LeetCode Profile">
+                <span>🧠 LeetCode</span>
+              </a>
+              <a href="https://www.geeksforgeeks.org/profile/pradhansou4onj" target="_blank" rel="noopener noreferrer" class="dynamic-skill-chip !py-1.5 !px-3 !text-xs hover:scale-105 transition-transform flex items-center gap-1.5" title="GeeksforGeeks Profile">
+                <span>⚡ GFG</span>
+              </a>
+              <a href="https://github.com/pradhansoumyadip00-dotcom" target="_blank" rel="noopener noreferrer" class="dynamic-skill-chip !py-1.5 !px-3 !text-xs hover:scale-105 transition-transform flex items-center gap-1.5" title="GitHub Profile">
+                <span>🐙 GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/soumyadip-pradhan-12005b384/" target="_blank" rel="noopener noreferrer" class="dynamic-skill-chip !py-1.5 !px-3 !text-xs hover:scale-105 transition-transform flex items-center gap-1.5" title="LinkedIn Profile">
+                <span>💼 LinkedIn</span>
+              </a>
             </div>
 
           </div>
@@ -216,13 +366,13 @@
                 <span>🧠 AI & ML Student</span>
               </div>
 
-              <!-- Main Portrait Container with Background Blend & 3D Tilt -->
-              <div class="portrait-container tilt-card p-3 relative z-10">
-                <div class="aspect-[4/5] rounded-xl overflow-hidden relative flex items-center justify-center">
+              <!-- Main Portrait Container with Border Light Rope, Background Blend & 3D Tilt -->
+              <div class="portrait-container border-beam-card beam-speed-1 tilt-card p-3 relative z-10 shadow-2xl">
+                <div class="aspect-[4/5] rounded-xl overflow-hidden relative flex items-center justify-center" style="background: radial-gradient(circle at 50% 35%, var(--accent-tint) 0%, var(--bg-secondary) 100%);">
                   <img 
                     src="assets/profile.png" 
                     alt="Portrait of Soumyadip Pradhan - B.Tech CSE AI & ML Student" 
-                    class="w-full h-full object-cover object-top filter contrast-[1.02] drop-shadow-md"
+                    class="w-full h-full object-cover object-top filter contrast-[1.02] drop-shadow-lg transition-transform duration-500 hover:scale-105"
                     loading="eager"
                   >
                 </div>
@@ -283,46 +433,73 @@
         <!-- About Grid with Animated Rotating Border Beam & Spotlight Card -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
           
-          <!-- Left: Portrait Photo Card with Rotating Border Beam & Floating Badges -->
+          <!-- Left: 3D AI Conceptual Visualizer with Border Beam & Dynamic Tab Sync -->
           <div class="lg:col-span-5 flex justify-center reveal">
             <div class="relative w-full max-w-xs sm:max-w-sm">
               
-              <!-- Floating Top Badge -->
-              <div class="absolute -top-4 -left-3 sm:-left-6 z-20 dynamic-badge !py-1.5 !px-3.5 shadow-xl animate-float">
-                <span>💡 AI Aspirant</span>
+              <!-- Floating Top Badge (Dynamically updates with tabs) -->
+              <div id="about-float-top" class="absolute -top-4 -left-3 sm:-left-6 z-20 dynamic-badge !py-1.5 !px-3.5 shadow-xl animate-float">
+                <span>🧠 AI & Neural Systems</span>
               </div>
 
-              <!-- Animated Outer Frame with Rotating Glowing Beam -->
+              <!-- Animated Outer Frame with Rotating Glowing Beam Rope -->
               <div class="about-hero-card p-1 shadow-2xl">
-                <div class="about-hero-card-inner p-3 tilt-card">
-                  <div class="aspect-[4/5] rounded-2xl overflow-hidden relative flex items-center justify-center" style="background: radial-gradient(circle at 50% 40%, var(--accent-tint) 0%, var(--bg-secondary) 100%);">
+                <div class="about-hero-card-inner border-beam-card beam-speed-1 p-3.5 tilt-card">
+                  <div class="aspect-[4/5] rounded-2xl overflow-hidden relative flex items-center justify-center p-4 sm:p-6" style="background: radial-gradient(circle at 50% 50%, var(--accent-tint) 0%, var(--bg-secondary) 85%, var(--bg-card) 100%);">
+                    
+                    <!-- Ambient Glow behind AI entity -->
+                    <div class="absolute w-44 h-44 rounded-full blur-2xl opacity-60 pointer-events-none animate-pulse-glow" style="background-color: var(--accent-glow);"></div>
+                    
+                    <!-- 3 AI-Generated Aesthetic Transparent Images for 3 Tabs -->
+                    <!-- 1. Journey: AI Neural Synapse Core -->
                     <img 
-                      src="assets/about-profile.png" 
-                      alt="Soumyadip Pradhan - About Me" 
-                      class="w-full h-full object-cover object-top filter contrast-[1.02] drop-shadow-lg transition-transform duration-500 hover:scale-105"
+                      id="about-img-journey"
+                      src="assets/about-journey.png" 
+                      alt="AI Neural Synapse Core — Journey" 
+                      class="about-tab-img active filter drop-shadow-2xl hover:scale-105"
+                      loading="eager"
+                    >
+
+                    <!-- 2. Vision: Holographic Cybernetic Sphere -->
+                    <img 
+                      id="about-img-vision"
+                      src="assets/about-vision.png" 
+                      alt="Holographic Cybernetic Sphere — Vision" 
+                      class="about-tab-img hidden-img filter drop-shadow-2xl hover:scale-105"
+                      loading="lazy"
+                    >
+
+                    <!-- 3. Principles: Algorithmic Crystalline Prism -->
+                    <img 
+                      id="about-img-strengths"
+                      src="assets/about-principles.png" 
+                      alt="Algorithmic Crystalline Prism — Principles" 
+                      class="about-tab-img hidden-img filter drop-shadow-2xl hover:scale-105"
                       loading="lazy"
                     >
                   </div>
+
+                  <!-- Dynamic Info Caption Below Image -->
                   <div class="pt-3 pb-1 px-1 flex items-center justify-between text-xs">
                     <div>
-                      <span class="font-heading font-bold text-sm block">Soumyadip Pradhan</span>
-                      <span class="text-[11px] opacity-70">Lovely Professional University</span>
+                      <span id="about-visual-title" class="font-heading font-bold text-sm block" style="color: var(--accent-primary);">AI Neural Architecture</span>
+                      <span id="about-visual-desc" class="text-[11px] opacity-70">Exploring Intelligent Systems</span>
                     </div>
-                    <span class="dynamic-badge !py-1 !px-2.5 !text-[11px] font-bold">🎓 B.Tech CSE</span>
+                    <span id="about-visual-badge" class="dynamic-badge !py-1 !px-2.5 !text-[11px] font-bold">🚀 Journey</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Floating Bottom Badge -->
-              <div class="absolute -bottom-4 -right-3 sm:-right-4 z-20 dynamic-badge !py-1.5 !px-3.5 shadow-xl animate-float-delayed">
-                <span>⚡ 87% Grade A+</span>
+              <!-- Floating Bottom Badge (Dynamically updates with tabs) -->
+              <div id="about-float-bottom" class="absolute -bottom-4 -right-3 sm:-right-4 z-20 dynamic-badge !py-1.5 !px-3.5 shadow-xl animate-float-delayed">
+                <span>⚡ Continuous Learning</span>
               </div>
 
             </div>
           </div>
 
-          <!-- Right: Interactive Dynamic Tab Content & Glowing Animated Counters -->
-          <div class="lg:col-span-7 dynamic-card spotlight-card p-6 sm:p-9 space-y-6 leading-relaxed text-base reveal shadow-xl">
+          <!-- Right: Interactive Dynamic Tab Content & Glowing Animated Counters with Border Beam -->
+          <div class="lg:col-span-7 dynamic-card spotlight-card border-beam-card beam-speed-2 p-6 sm:p-9 space-y-6 leading-relaxed text-base reveal shadow-xl">
             
             <!-- Tab Pane 1: My Journey -->
             <div id="tab-journey" class="about-tab-pane space-y-4 transition-all duration-300">
@@ -363,25 +540,25 @@
               </p>
             </div>
 
-            <!-- Animated Highlights Counters Grid (Accurate 87% Score) -->
+            <!-- Animated Highlights Counters Grid with Border Light Rope -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[var(--border-subtle)]">
               
               <!-- Metric 1: Class 12 Score -->
-              <div class="p-4 rounded-xl border border-[var(--border-subtle)] text-center transition-all duration-300 hover:scale-105 hover:border-[var(--accent-primary)] group cursor-pointer" style="background-color: var(--bg-primary);">
+              <div class="border-beam-card beam-speed-1 p-4 rounded-xl text-center transition-all duration-300 hover:scale-105 group cursor-pointer">
                 <div class="font-heading font-extrabold text-3xl stat-counter group-hover:scale-110 transition-transform" data-target="87" data-suffix="%" style="color: var(--accent-primary);">0%</div>
                 <p class="text-[11px] font-semibold uppercase tracking-wider opacity-75 mt-1">Class 12 Score</p>
                 <span class="text-[10px] opacity-60 block mt-0.5">435 / 500 • Grade A+</span>
               </div>
 
               <!-- Metric 2: Madhyamik Score -->
-              <div class="p-4 rounded-xl border border-[var(--border-subtle)] text-center transition-all duration-300 hover:scale-105 hover:border-[var(--accent-primary)] group cursor-pointer" style="background-color: var(--bg-primary);">
+              <div class="border-beam-card beam-speed-2 p-4 rounded-xl text-center transition-all duration-300 hover:scale-105 group cursor-pointer">
                 <div class="font-heading font-extrabold text-3xl stat-counter group-hover:scale-110 transition-transform" data-target="87.14" data-suffix="%" style="color: var(--accent-primary);">0%</div>
                 <p class="text-[11px] font-semibold uppercase tracking-wider opacity-75 mt-1">Madhyamik Score</p>
                 <span class="text-[10px] opacity-60 block mt-0.5">610 / 700 • Grade A+</span>
               </div>
 
               <!-- Metric 3: Core Languages -->
-              <div class="p-4 rounded-xl border border-[var(--border-subtle)] text-center col-span-2 sm:col-span-1 transition-all duration-300 hover:scale-105 hover:border-[var(--accent-primary)] group cursor-pointer" style="background-color: var(--bg-primary);">
+              <div class="border-beam-card beam-speed-3 p-4 rounded-xl text-center col-span-2 sm:col-span-1 transition-all duration-300 hover:scale-105 group cursor-pointer">
                 <div class="font-heading font-extrabold text-3xl stat-counter group-hover:scale-110 transition-transform" data-target="3" data-suffix="+" style="color: var(--accent-primary);">0+</div>
                 <p class="text-[11px] font-semibold uppercase tracking-wider opacity-75 mt-1">Core Languages</p>
                 <span class="text-[10px] opacity-60 block mt-0.5">Python, C/C++, Java</span>
@@ -408,7 +585,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             <!-- Focus Card 1 -->
-            <div class="dynamic-card spotlight-card p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
+            <div class="dynamic-card spotlight-card border-beam-card beam-speed-1 p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
               <div class="w-12 h-12 rounded-xl dynamic-badge justify-center font-bold text-xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-md">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -421,7 +598,7 @@
             </div>
 
             <!-- Focus Card 2 -->
-            <div class="dynamic-card spotlight-card p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
+            <div class="dynamic-card spotlight-card border-beam-card beam-speed-2 p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
               <div class="w-12 h-12 rounded-xl dynamic-badge justify-center font-bold text-xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-md">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -434,7 +611,7 @@
             </div>
 
             <!-- Focus Card 3 -->
-            <div class="dynamic-card spotlight-card p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
+            <div class="dynamic-card spotlight-card border-beam-card beam-speed-3 p-7 group hover:border-[var(--accent-primary)] transition-all duration-300 hover:scale-105">
               <div class="w-12 h-12 rounded-xl dynamic-badge justify-center font-bold text-xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-md">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -481,7 +658,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           <!-- PROJECT 1: Memora — Private Cloud Vault & Multimedia Hub -->
-          <article class="dynamic-card spotlight-card p-6 sm:p-8 flex flex-col justify-between reveal group hover:border-[var(--accent-primary)] transition-all duration-300">
+          <article class="dynamic-card spotlight-card border-beam-card beam-speed-1 p-6 sm:p-8 flex flex-col justify-between reveal group hover:border-[var(--accent-primary)] transition-all duration-300">
             <div>
               <!-- Project Card Top Header -->
               <div class="flex items-center justify-between mb-5">
@@ -561,7 +738,7 @@
           </article>
 
           <!-- PROJECT 2: Soumya Digital World — Web Platform & Services -->
-          <article class="dynamic-card spotlight-card p-6 sm:p-8 flex flex-col justify-between reveal group hover:border-[var(--accent-primary)] transition-all duration-300">
+          <article class="dynamic-card spotlight-card border-beam-card beam-speed-2 p-6 sm:p-8 flex flex-col justify-between reveal group hover:border-[var(--accent-primary)] transition-all duration-300">
             <div>
               <!-- Project Card Top Header -->
               <div class="flex items-center justify-between mb-5">
@@ -646,7 +823,488 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 5. EDUCATION SECTION (With Traveling Laser Beam & Ripple Nodes) -->
+    <!-- 5. CERTIFICATIONS & CREDENTIALS SECTION -->
+    <!-- ========================================================================= -->
+    <section id="certifications" class="py-24 border-t border-[var(--border-subtle)] dynamic-bg-secondary relative overflow-hidden">
+      <!-- Background Glow Orbs -->
+      <div class="absolute top-1/4 -left-20 w-80 h-80 rounded-full blur-3xl pointer-events-none -z-10 opacity-25 animate-pulse-glow" style="background-color: var(--accent-tint);"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full blur-3xl pointer-events-none -z-10 opacity-20 animate-pulse-glow" style="background-color: var(--accent-tint); animation-delay: 3s;"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 reveal gap-4">
+          <div class="heading-halo">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full dynamic-badge mb-3 animate-float">
+              <span class="w-2 h-2 rounded-full animate-pulse-dot" style="background-color: var(--accent-primary);"></span>
+              <span class="text-xs uppercase tracking-wider font-bold">Verified Credentials</span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight heading-aura">
+              Certifications
+            </h2>
+          </div>
+          <p class="text-sm opacity-75 max-w-md">
+            Official verified credentials in Ethical Hacking, Data Structures & Algorithms, and Artificial Intelligence.
+          </p>
+        </div>
+
+        <!-- Certifications Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- CERTIFICATE 1: Cisco Ethical Hacker -->
+          <article class="cert-card dynamic-card spotlight-card border-beam-card beam-speed-1 p-5 sm:p-6 flex flex-col justify-between reveal group">
+            <div>
+              <!-- Certificate Image Preview Frame with Lightbox Trigger -->
+              <div 
+                class="cert-preview-frame mb-5 view-doc-trigger"
+                data-title="Cisco Networking Academy — Ethical Hacker"
+                data-issuer="Cisco Networking Academy"
+                data-date="16 Feb 2026"
+                data-id="998599d1-a090-4a13-82e0-468c5dcb9164"
+                data-img="assets/certificates/cisco-ethical-hacker.png"
+                data-pdf="Certificate/Cisco_Ethical_Hacker_Certificate.pdf"
+                role="button"
+                tabindex="0"
+                aria-label="View Cisco Ethical Hacker Certificate"
+              >
+                <img 
+                  src="assets/certificates/cisco-ethical-hacker.png" 
+                  alt="Cisco Ethical Hacker Certificate - Soumyadip Pradhan" 
+                  class="cert-preview-img"
+                  loading="lazy"
+                >
+                <div class="cert-preview-overlay">
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold text-white bg-black/75 backdrop-blur-sm flex items-center gap-1.5 shadow-lg">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                    <span>Click to Enlarge</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Badges & Issuer -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="dynamic-badge !py-0.5 !px-2.5 !text-[11px] font-bold">
+                  🛡️ Cybersecurity
+                </span>
+                <span class="text-[11px] font-mono opacity-70">16 Feb 2026</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-heading font-bold text-lg mb-1.5 group-hover:text-[var(--accent-primary)] transition-colors">
+                Ethical Hacker
+              </h3>
+              <p class="text-xs font-semibold mb-3" style="color: var(--accent-primary);">
+                Cisco Networking Academy
+              </p>
+
+              <!-- Description -->
+              <p class="text-xs leading-relaxed opacity-80 mb-4">
+                Completed comprehensive coursework in offensive & defensive cybersecurity, vulnerability discovery, network reconnaissance, and threat mitigation.
+              </p>
+
+              <!-- Credential Meta -->
+              <div class="p-2.5 rounded-lg border border-[var(--border-subtle)] text-[11px] font-mono opacity-75 mb-5 truncate" style="background-color: var(--bg-primary);">
+                <span>ID: 998599d1-a090...9164</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 pt-3 border-t border-[var(--border-subtle)]">
+              <button 
+                type="button" 
+                class="view-doc-trigger dynamic-btn-primary flex-1 py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02] transition-transform"
+                data-title="Cisco Networking Academy — Ethical Hacker"
+                data-issuer="Cisco Networking Academy"
+                data-date="16 Feb 2026"
+                data-id="998599d1-a090-4a13-82e0-468c5dcb9164"
+                data-img="assets/certificates/cisco-ethical-hacker.png"
+                data-pdf="Certificate/Cisco_Ethical_Hacker_Certificate.pdf"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span>View</span>
+              </button>
+              <a 
+                href="Certificate/Cisco_Ethical_Hacker_Certificate.pdf" 
+                download="Cisco_Ethical_Hacker_Certificate.pdf"
+                class="dynamic-btn-secondary py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
+                title="Download Certificate PDF"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>PDF</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CERTIFICATE 2: Apna College Alpha (DSA with Java) -->
+          <article class="cert-card dynamic-card spotlight-card border-beam-card beam-speed-2 p-5 sm:p-6 flex flex-col justify-between reveal group">
+            <div>
+              <!-- Certificate Image Preview Frame with Lightbox Trigger -->
+              <div 
+                class="cert-preview-frame mb-5 view-doc-trigger"
+                data-title="Alpha (DSA with Java) — Apna College"
+                data-issuer="Apna College (Shradha Khapra)"
+                data-date="Verified Course Completion"
+                data-id="693db5fdb869306830091834"
+                data-img="assets/certificates/apna-college-dsa.png"
+                data-pdf="Certificate/Apna_College_Alpha_DSA_Certificate.pdf"
+                role="button"
+                tabindex="0"
+                aria-label="View Apna College Alpha DSA Certificate"
+              >
+                <img 
+                  src="assets/certificates/apna-college-dsa.png" 
+                  alt="Apna College Alpha DSA with Java Certificate - Soumyadip Pradhan" 
+                  class="cert-preview-img"
+                  loading="lazy"
+                >
+                <div class="cert-preview-overlay">
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold text-white bg-black/75 backdrop-blur-sm flex items-center gap-1.5 shadow-lg">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                    <span>Click to Enlarge</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Badges & Issuer -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="dynamic-badge !py-0.5 !px-2.5 !text-[11px] font-bold">
+                  ⚡ Algorithms & Java
+                </span>
+                <span class="text-[11px] font-mono opacity-70">Apna College</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-heading font-bold text-lg mb-1.5 group-hover:text-[var(--accent-primary)] transition-colors">
+                Alpha (DSA with Java)
+              </h3>
+              <p class="text-xs font-semibold mb-3" style="color: var(--accent-primary);">
+                Apna College • Shradha Khapra
+              </p>
+
+              <!-- Description -->
+              <p class="text-xs leading-relaxed opacity-80 mb-4">
+                Mastered core & advanced Data Structures & Algorithms in Java including linked lists, binary trees, dynamic programming, backtracking, and graph theory.
+              </p>
+
+              <!-- Credential Meta -->
+              <div class="p-2.5 rounded-lg border border-[var(--border-subtle)] text-[11px] font-mono opacity-75 mb-5 truncate" style="background-color: var(--bg-primary);">
+                <span>ID: 693db5fdb869306830091834</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 pt-3 border-t border-[var(--border-subtle)]">
+              <button 
+                type="button" 
+                class="view-doc-trigger dynamic-btn-primary flex-1 py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02] transition-transform"
+                data-title="Alpha (DSA with Java) — Apna College"
+                data-issuer="Apna College (Shradha Khapra)"
+                data-date="Verified Course Completion"
+                data-id="693db5fdb869306830091834"
+                data-img="assets/certificates/apna-college-dsa.png"
+                data-pdf="Certificate/Apna_College_Alpha_DSA_Certificate.pdf"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span>View</span>
+              </button>
+              <a 
+                href="Certificate/Apna_College_Alpha_DSA_Certificate.pdf" 
+                download="Apna_College_Alpha_DSA_Certificate.pdf"
+                class="dynamic-btn-secondary py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
+                title="Download Certificate PDF"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>PDF</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CERTIFICATE 3: Infosys Springboard AI -->
+          <article class="cert-card dynamic-card spotlight-card border-beam-card beam-speed-3 p-5 sm:p-6 flex flex-col justify-between reveal group">
+            <div>
+              <!-- Certificate Image Preview Frame with Lightbox Trigger -->
+              <div 
+                class="cert-preview-frame mb-5 view-doc-trigger"
+                data-title="Introduction to Artificial Intelligence — Infosys"
+                data-issuer="Infosys Springboard (Wingspan)"
+                data-date="26 Mar 2026"
+                data-id="verify.onwingspan.com"
+                data-img="assets/certificates/infosys-ai.png"
+                data-pdf="Certificate/Infosys_Springboard_AI_Certificate.pdf"
+                role="button"
+                tabindex="0"
+                aria-label="View Infosys AI Certificate"
+              >
+                <img 
+                  src="assets/certificates/infosys-ai.png" 
+                  alt="Infosys Introduction to Artificial Intelligence Certificate - Soumyadip Pradhan" 
+                  class="cert-preview-img"
+                  loading="lazy"
+                >
+                <div class="cert-preview-overlay">
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold text-white bg-black/75 backdrop-blur-sm flex items-center gap-1.5 shadow-lg">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                    <span>Click to Enlarge</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Badges & Issuer -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="dynamic-badge !py-0.5 !px-2.5 !text-[11px] font-bold">
+                  🧠 AI & Machine Learning
+                </span>
+                <span class="text-[11px] font-mono opacity-70">26 Mar 2026</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-heading font-bold text-lg mb-1.5 group-hover:text-[var(--accent-primary)] transition-colors">
+                Intro to Artificial Intelligence
+              </h3>
+              <p class="text-xs font-semibold mb-3" style="color: var(--accent-primary);">
+                Infosys Springboard • Wingspan
+              </p>
+
+              <!-- Description -->
+              <p class="text-xs leading-relaxed opacity-80 mb-4">
+                Completed foundational Artificial Intelligence engineering, covering machine learning models, statistical inference, neural concepts, and modern AI application workflows.
+              </p>
+
+              <!-- Credential Meta -->
+              <div class="p-2.5 rounded-lg border border-[var(--border-subtle)] text-[11px] font-mono opacity-75 mb-5 truncate" style="background-color: var(--bg-primary);">
+                <span>Verify: verify.onwingspan.com</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 pt-3 border-t border-[var(--border-subtle)]">
+              <button 
+                type="button" 
+                class="view-doc-trigger dynamic-btn-primary flex-1 py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02] transition-transform"
+                data-title="Introduction to Artificial Intelligence — Infosys"
+                data-issuer="Infosys Springboard (Wingspan)"
+                data-date="26 Mar 2026"
+                data-id="verify.onwingspan.com"
+                data-img="assets/certificates/infosys-ai.png"
+                data-pdf="Certificate/Infosys_Springboard_AI_Certificate.pdf"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span>View</span>
+              </button>
+              <a 
+                href="Certificate/Infosys_Springboard_AI_Certificate.pdf" 
+                download="Infosys_Springboard_AI_Certificate.pdf"
+                class="dynamic-btn-secondary py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
+                title="Download Certificate PDF"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>PDF</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 6. CURRICULUM VITAE / RESUME SHOWCASE SECTION -->
+    <!-- ========================================================================= -->
+    <section id="resume" class="py-24 border-t border-[var(--border-subtle)] relative overflow-hidden">
+      <!-- Background Ambient Orb -->
+      <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none -z-10 opacity-25 animate-pulse-glow" style="background-color: var(--accent-tint);"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 reveal gap-4">
+          <div class="heading-halo">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full dynamic-badge mb-3 animate-float">
+              <span class="w-2 h-2 rounded-full animate-pulse-dot" style="background-color: var(--accent-primary);"></span>
+              <span class="text-xs uppercase tracking-wider font-bold">Professional Profile</span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight heading-aura">
+              Curriculum Vitae
+            </h2>
+          </div>
+          <p class="text-sm opacity-75 max-w-md">
+            Complete overview of technical proficiencies, education credentials, projects, and competitive programming achievements.
+          </p>
+        </div>
+
+        <!-- Resume Showcase Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Left: High-Definition Resume Visual Card with Quick Action Overlay -->
+          <div class="lg:col-span-5 flex flex-col items-center reveal">
+            <div class="relative w-full max-w-sm">
+              
+              <!-- Floating Top Badge -->
+              <div class="absolute -top-3.5 -left-3 sm:-left-4 z-20 dynamic-badge !py-1 !px-3 shadow-xl animate-float">
+                <span>📄 Official Resume</span>
+              </div>
+
+              <!-- Interactive Document Preview Frame with Border Light Rope -->
+              <div 
+                class="resume-preview-frame border-beam-card beam-speed-1 view-doc-trigger group relative cursor-pointer"
+                data-title="Soumyadip Pradhan — Professional Resume"
+                data-issuer="Soumyadip Pradhan • B.Tech CSE (AI & ML)"
+                data-date="Updated 2026"
+                data-id="Software Developer | AI & ML Enthusiast"
+                data-img="assets/cv/resume-preview.png"
+                data-pdf="CV/Soumyadip_Pradhan_Resume.pdf"
+                role="button"
+                tabindex="0"
+                aria-label="View Fullscreen Resume"
+              >
+                <img 
+                  src="assets/cv/resume-preview.png" 
+                  alt="Soumyadip Pradhan Resume Preview" 
+                  class="resume-preview-img"
+                  loading="lazy"
+                >
+                <div class="cert-preview-overlay">
+                  <span class="px-4 py-2 rounded-full text-xs font-semibold text-white bg-black/80 backdrop-blur-md flex items-center gap-2 shadow-xl">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    <span>Click to View Fullscreen</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Floating Bottom Badge -->
+              <div class="absolute -bottom-3.5 -right-3 sm:-right-4 z-20 dynamic-badge !py-1 !px-3 shadow-xl animate-float-delayed">
+                <span>⚡ PDF Format</span>
+              </div>
+
+            </div>
+
+            <!-- Download and View CTAs directly below Resume Card -->
+            <div class="flex items-center gap-3 w-full max-w-sm mt-7">
+              <a 
+                href="CV/Soumyadip_Pradhan_Resume.pdf" 
+                download="Soumyadip_Pradhan_Resume.pdf"
+                class="dynamic-btn-primary flex-1 py-3 px-4 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
+                title="Download Soumyadip's Complete Resume"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download Resume (PDF)</span>
+              </a>
+              <button 
+                type="button" 
+                class="view-doc-trigger dynamic-btn-secondary py-3 px-4 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform cursor-pointer"
+                data-title="Soumyadip Pradhan — Professional Resume"
+                data-issuer="Soumyadip Pradhan • B.Tech CSE (AI & ML)"
+                data-date="Updated 2026"
+                data-id="Software Developer | AI & ML Enthusiast"
+                data-img="assets/cv/resume-preview.png"
+                data-pdf="CV/Soumyadip_Pradhan_Resume.pdf"
+                title="Open Interactive Fullscreen Viewer"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span>Preview</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Key Summary & Verified Profile Competencies -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            
+            <!-- Card 1: Academic & Career Profile Summary with Border Light Rope -->
+            <div class="dynamic-card spotlight-card border-beam-card beam-speed-2 p-6 sm:p-7 space-y-4">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <h3 class="font-heading font-bold text-xl">Resume Highlights</h3>
+                </div>
+                <span class="dynamic-badge !text-xs font-mono">B.Tech CSE (AI & ML)</span>
+              </div>
+              <p class="text-sm leading-relaxed opacity-85">
+                Software Developer and AI & ML Enthusiast specializing in algorithmic problem-solving, full-stack cloud web applications, and intelligent systems.
+              </p>
+
+              <!-- Mini Highlights Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-3 rounded-lg border border-[var(--border-subtle)] text-center" style="background-color: var(--bg-primary);">
+                  <span class="text-[11px] opacity-70 block font-semibold">Undergraduate</span>
+                  <span class="font-heading font-bold text-base" style="color: var(--accent-primary);">LPU (CGPA 7.6)</span>
+                </div>
+                <div class="p-3 rounded-lg border border-[var(--border-subtle)] text-center" style="background-color: var(--bg-primary);">
+                  <span class="text-[11px] opacity-70 block font-semibold">Higher Secondary</span>
+                  <span class="font-heading font-bold text-base" style="color: var(--accent-primary);">87% (Grade A+)</span>
+                </div>
+                <div class="p-3 rounded-lg border border-[var(--border-subtle)] text-center col-span-2 sm:col-span-1" style="background-color: var(--bg-primary);">
+                  <span class="text-[11px] opacity-70 block font-semibold">Class 10 Score</span>
+                  <span class="font-heading font-bold text-base" style="color: var(--accent-primary);">87.14% (Grade A+)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Core Stack & Live Projects Breakdown with Border Light Rope -->
+            <div class="dynamic-card spotlight-card border-beam-card beam-speed-3 p-6 sm:p-7 space-y-4">
+              <h4 class="font-heading font-bold text-base flex items-center gap-2">
+                <span>💻 Technical Stack from Resume</span>
+              </h4>
+
+              <div class="space-y-3 text-xs opacity-90">
+                <div class="flex items-start gap-2">
+                  <span class="font-bold shrink-0 opacity-60 w-24">Languages:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">C</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">C++</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Python</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Java</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">JavaScript</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">SQL</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="font-bold shrink-0 opacity-60 w-24">Web & Cloud:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Node.js</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Express.js</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">MongoDB</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">PostgreSQL</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Git & GitHub</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="font-bold shrink-0 opacity-60 w-24">Libraries/AI:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">NumPy</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Pandas</span>
+                    <span class="dynamic-skill-chip !py-0.5 !px-2 !text-[11px]">Matplotlib</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Competitive Profiles Links Grid -->
+              <div class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2.5">
+                <span class="text-xs font-semibold opacity-60 mr-1">Verified Coding Profiles:</span>
+                <a href="https://leetcode.com/u/Soumyadip_pradhan/" target="_blank" rel="noopener noreferrer" class="dynamic-btn-secondary !py-1.5 !px-3 !text-xs font-semibold flex items-center gap-1.5 hover:scale-105 transition-transform">
+                  <span>🧠 LeetCode</span>
+                  <svg class="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+                <a href="https://www.geeksforgeeks.org/profile/pradhansou4onj" target="_blank" rel="noopener noreferrer" class="dynamic-btn-secondary !py-1.5 !px-3 !text-xs font-semibold flex items-center gap-1.5 hover:scale-105 transition-transform">
+                  <span>⚡ GeeksforGeeks</span>
+                  <svg class="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+                <a href="https://github.com/pradhansoumyadip00-dotcom" target="_blank" rel="noopener noreferrer" class="dynamic-btn-secondary !py-1.5 !px-3 !text-xs font-semibold flex items-center gap-1.5 hover:scale-105 transition-transform">
+                  <span>🐙 GitHub</span>
+                  <svg class="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 7. EDUCATION SECTION (With Traveling Laser Beam & Ripple Nodes) -->
     <!-- ========================================================================= -->
     <section id="education" class="py-20 border-t border-[var(--border-subtle)] relative">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -668,8 +1326,8 @@
             <div class="timeline-laser-pulse"></div>
           </div>
 
-          <!-- Card 1: Current Degree (Highlighted) -->
-          <article class="dynamic-card p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" style="border-left: 4px solid var(--accent-primary);" aria-labelledby="edu-curr-heading">
+          <!-- Card 1: Current Degree (Highlighted) with Border Light Rope -->
+          <article class="dynamic-card border-beam-card beam-speed-1 p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" style="border-left: 4px solid var(--accent-primary);" aria-labelledby="edu-curr-heading">
             
             <!-- Timeline Node Ripple Icon -->
             <div class="absolute -left-11 sm:-left-13 top-6 w-6 h-6 rounded-full dynamic-badge justify-center text-xs timeline-milestone-node shadow-md" style="background-color: var(--accent-primary); color: #FFFFFF;">
@@ -703,8 +1361,8 @@
             </div>
           </article>
 
-          <!-- Card 2: Higher Secondary (Class 12) - 2025 (Clearly 87% Score) -->
-          <article class="dynamic-card p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" aria-labelledby="edu-hs-heading">
+          <!-- Card 2: Higher Secondary (Class 12) - 2025 with Border Light Rope -->
+          <article class="dynamic-card border-beam-card beam-speed-2 p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" aria-labelledby="edu-hs-heading">
             
             <!-- Timeline Node Ripple Icon -->
             <div class="absolute -left-11 sm:-left-13 top-6 w-6 h-6 rounded-full dynamic-badge justify-center text-xs timeline-milestone-node shadow-md" style="background-color: var(--accent-primary); color: #FFFFFF;">
@@ -757,8 +1415,8 @@
             </div>
           </article>
 
-          <!-- Card 3: Secondary (Class 10 / Madhyamik) - 2023 -->
-          <article class="dynamic-card p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" aria-labelledby="edu-sec-heading">
+          <!-- Card 3: Secondary (Class 10 / Madhyamik) - 2023 with Border Light Rope -->
+          <article class="dynamic-card border-beam-card beam-speed-3 p-6 sm:p-8 relative reveal hover:scale-[1.01] transition-transform" aria-labelledby="edu-sec-heading">
             
             <!-- Timeline Node Ripple Icon -->
             <div class="absolute -left-11 sm:-left-13 top-6 w-6 h-6 rounded-full dynamic-badge justify-center text-xs timeline-milestone-node shadow-md" style="background-color: var(--accent-primary); color: #FFFFFF;">
@@ -847,7 +1505,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           <!-- Category 1: TECHNICAL / CORE -->
-          <div class="skill-category-card dynamic-card p-6 sm:p-7 reveal transition-all duration-300" data-category="core">
+          <div class="skill-category-card dynamic-card border-beam-card beam-speed-1 p-6 sm:p-7 reveal transition-all duration-300" data-category="core">
             <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
               <div class="w-8 h-8 rounded-lg dynamic-badge justify-center font-bold text-xs">
                 01
@@ -872,7 +1530,7 @@
           </div>
 
           <!-- Category 2: PROGRAMMING LANGUAGES -->
-          <div class="skill-category-card dynamic-card p-6 sm:p-7 reveal transition-all duration-300" data-category="languages">
+          <div class="skill-category-card dynamic-card border-beam-card beam-speed-2 p-6 sm:p-7 reveal transition-all duration-300" data-category="languages">
             <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
               <div class="w-8 h-8 rounded-lg dynamic-badge justify-center font-bold text-xs">
                 02
@@ -901,7 +1559,7 @@
           </div>
 
           <!-- Category 3: WEB & TOOLS -->
-          <div class="skill-category-card dynamic-card p-6 sm:p-7 reveal transition-all duration-300" data-category="web-tools">
+          <div class="skill-category-card dynamic-card border-beam-card beam-speed-3 p-6 sm:p-7 reveal transition-all duration-300" data-category="web-tools">
             <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
               <div class="w-8 h-8 rounded-lg dynamic-badge justify-center font-bold text-xs">
                 03
@@ -958,7 +1616,7 @@
           <!-- Left Column: Social & Professional Links -->
           <div class="lg:col-span-5 space-y-6 reveal">
             
-            <div class="dynamic-card p-6 sm:p-7 space-y-6">
+            <div class="dynamic-card border-beam-card beam-speed-1 p-6 sm:p-7 space-y-6">
               <div>
                 <h3 class="font-heading font-bold text-lg mb-1">Direct Details</h3>
                 <p class="text-xs opacity-75">Reach out directly via the channels below.</p>
@@ -1006,9 +1664,9 @@
 
           </div>
 
-          <!-- Right Column: Contact Form -->
+          <!-- Right Column: Contact Form with Border Light Rope -->
           <div class="lg:col-span-7 reveal">
-            <div class="dynamic-card p-6 sm:p-8">
+            <div class="dynamic-card border-beam-card beam-speed-2 p-6 sm:p-8">
               
               <h3 class="font-heading font-bold text-xl mb-2">Send a Message</h3>
               <p class="text-sm mb-6 opacity-75">Complete the form below to connect with me.</p>
@@ -1191,6 +1849,12 @@
 
     <!-- Quick Prompt Suggestion Chips -->
     <div class="px-3 py-2 border-t border-[var(--border-subtle)] dynamic-bg-secondary flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-none">
+      <button type="button" data-prompt="Show me his verified certifications" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        📜 Certifications
+      </button>
+      <button type="button" data-prompt="Can I download his CV or Resume?" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
+        📄 Resume / CV
+      </button>
       <button type="button" data-prompt="Show me his featured projects" class="chat-prompt-chip dynamic-skill-chip !py-1 !px-2.5 !text-[11px] !rounded-full shrink-0 cursor-pointer">
         🚀 Projects
       </button>
@@ -1213,7 +1877,7 @@
       <input 
         type="text" 
         id="chatbot-input" 
-        placeholder="Ask anything about Soumyadip or his projects..." 
+        placeholder="Ask anything about Soumyadip, projects, certificates..." 
         autocomplete="off" 
         class="flex-1 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border-subtle)] focus:outline-none transition-colors"
         style="background-color: var(--bg-primary); color: var(--text-primary);"
@@ -1227,6 +1891,95 @@
       </button>
     </form>
 
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 10. UNIVERSAL DOCUMENT LIGHTBOX MODAL (Certificates & Resume) -->
+  <!-- ========================================================================= -->
+  <div id="doc-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 hidden opacity-0 pointer-events-none transition-all duration-300" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    
+    <!-- Backdrop with Blur -->
+    <div id="doc-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-md cursor-pointer"></div>
+
+    <!-- Modal Dialog Window -->
+    <div id="doc-modal-content" class="relative dynamic-card !rounded-2xl max-w-4xl w-full flex flex-col max-h-[92vh] z-10 shadow-2xl overflow-hidden scale-95 opacity-0 transition-all duration-300">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between dynamic-bg-secondary shrink-0">
+        <div class="min-w-0 pr-3">
+          <div class="flex items-center gap-2 mb-0.5">
+            <span id="doc-modal-tag" class="dynamic-badge !py-0.5 !px-2 !text-[10px] font-bold">Verified Document</span>
+            <span id="doc-modal-date" class="text-xs font-mono opacity-70">2026</span>
+          </div>
+          <h3 id="doc-modal-title" class="font-heading font-bold text-base sm:text-lg truncate">
+            Document Title
+          </h3>
+          <p id="doc-modal-issuer" class="text-xs opacity-75 truncate">
+            Issuing Authority
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button 
+            id="close-doc-modal-btn" 
+            class="p-2 rounded-lg dynamic-card text-xs hover:opacity-80 focus:outline-none cursor-pointer" 
+            aria-label="Close Document Viewer"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body / High-Res Image View -->
+      <div class="flex-1 p-3 sm:p-6 overflow-auto flex items-center justify-center min-h-[260px] max-h-[68vh]" style="background-color: var(--bg-primary);">
+        <div class="relative max-w-full max-h-full rounded-xl overflow-hidden shadow-lg border border-[var(--border-subtle)] flex items-center justify-center" style="background-color: var(--bg-card);">
+          <img 
+            id="doc-modal-img" 
+            src="" 
+            alt="Document Preview" 
+            class="max-w-full max-h-[64vh] object-contain select-none transition-transform duration-200"
+          >
+        </div>
+      </div>
+
+      <!-- Modal Footer Toolbar -->
+      <div class="px-5 py-3.5 border-t border-[var(--border-subtle)] dynamic-bg-secondary flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div id="doc-modal-id-wrapper" class="text-xs font-mono opacity-70 truncate max-w-xs sm:max-w-md">
+          <span class="opacity-50">Credential: </span>
+          <span id="doc-modal-id" class="font-semibold select-all">--</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 ml-auto">
+          <!-- Open PDF in New Tab -->
+          <a 
+            id="doc-modal-tab-btn" 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="dynamic-btn-secondary px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 hover:scale-105 transition-transform"
+            title="Open Original PDF in New Tab"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span>Open in Tab</span>
+          </a>
+
+          <!-- Download PDF Button -->
+          <a 
+            id="doc-modal-download-btn" 
+            href="#" 
+            download="Document.pdf" 
+            class="dynamic-btn-primary px-4 py-2 text-xs font-semibold flex items-center gap-1.5 hover:scale-105 transition-transform"
+            title="Download PDF Document"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download PDF</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <!-- Theme Palette Modal / Drawer -->

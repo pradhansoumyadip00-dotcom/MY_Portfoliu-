@@ -13,10 +13,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initTiltEffect();
   initSpotlightEffect();
   initAboutTabs();
+  initDocModal();
   initContactForm();
   initBackToTop();
   initScrollReveal();
   initAIChatbot();
+  initPerformanceOptimization();
 });
 
 /* --------------------------------------------------------------------------
@@ -199,18 +201,49 @@ function initCounters() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Interactive About Me Tab Switcher
+   4. Interactive About Me Tab Switcher (With 3D AI Visualizer Sync)
    -------------------------------------------------------------------------- */
 function initAboutTabs() {
   const tabBtns = document.querySelectorAll('.about-tab-btn');
   const tabPanes = document.querySelectorAll('.about-tab-pane');
+  const aboutImages = document.querySelectorAll('.about-tab-img');
+  const visualTitle = document.getElementById('about-visual-title');
+  const visualDesc = document.getElementById('about-visual-desc');
+  const visualBadge = document.getElementById('about-visual-badge');
+  const floatTop = document.getElementById('about-float-top');
+  const floatBottom = document.getElementById('about-float-bottom');
 
   if (tabBtns.length === 0 || tabPanes.length === 0) return;
+
+  const tabMeta = {
+    journey: {
+      title: 'AI Neural Core',
+      desc: 'Academic & Tech Exploration',
+      badge: '🚀 Journey',
+      topFloat: '🧠 AI & Neural Systems',
+      bottomFloat: '⚡ Continuous Learning'
+    },
+    vision: {
+      title: 'Cybernetic Sphere',
+      desc: 'Scalable Intelligent Architectures',
+      badge: '🎯 Vision',
+      topFloat: '🌐 Futuristic AI',
+      bottomFloat: '🚀 Deep Learning'
+    },
+    strengths: {
+      title: 'Algorithmic Prism',
+      desc: 'Disciplined Code & Problem Solving',
+      badge: '🌟 Principles',
+      topFloat: '⚡ Algorithmic Rigor',
+      bottomFloat: '💎 Clean Architecture'
+    }
+  };
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetTab = btn.getAttribute('data-tab');
 
+      // Update button visual styles
       tabBtns.forEach(b => {
         b.classList.remove('active');
         b.style.backgroundColor = 'transparent';
@@ -223,6 +256,7 @@ function initAboutTabs() {
       btn.style.color = 'var(--accent-text)';
       btn.style.fontWeight = '600';
 
+      // Switch Text Tab Panes
       tabPanes.forEach(pane => {
         if (pane.getAttribute('id') === `tab-${targetTab}`) {
           pane.classList.remove('hidden');
@@ -238,25 +272,145 @@ function initAboutTabs() {
           }, 150);
         }
       });
+
+      // Switch 3D AI Visualizer Images
+      aboutImages.forEach(img => {
+        if (img.id === `about-img-${targetTab}`) {
+          img.classList.remove('hidden-img');
+          img.classList.add('active');
+        } else {
+          img.classList.remove('active');
+          img.classList.add('hidden-img');
+        }
+      });
+
+      // Update Metadata Captions & Floating Badges with Subtle Crossfade
+      const meta = tabMeta[targetTab];
+      if (meta) {
+        if (visualTitle) visualTitle.textContent = meta.title;
+        if (visualDesc) visualDesc.textContent = meta.desc;
+        if (visualBadge) visualBadge.textContent = meta.badge;
+        if (floatTop) {
+          const span = floatTop.querySelector('span');
+          if (span) span.textContent = meta.topFloat;
+        }
+        if (floatBottom) {
+          const span = floatBottom.querySelector('span');
+          if (span) span.textContent = meta.bottomFloat;
+        }
+      }
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   5. Interactive Spotlight Card Glow
+   4b. Universal Document Lightbox Modal (Certificates & Resume)
+   -------------------------------------------------------------------------- */
+function initDocModal() {
+  const modal = document.getElementById('doc-modal');
+  const modalContent = document.getElementById('doc-modal-content');
+  const backdrop = document.getElementById('doc-backdrop');
+  const closeBtn = document.getElementById('close-doc-modal-btn');
+  const titleEl = document.getElementById('doc-modal-title');
+  const issuerEl = document.getElementById('doc-modal-issuer');
+  const dateEl = document.getElementById('doc-modal-date');
+  const idEl = document.getElementById('doc-modal-id');
+  const imgEl = document.getElementById('doc-modal-img');
+  const downloadBtn = document.getElementById('doc-modal-download-btn');
+  const tabBtn = document.getElementById('doc-modal-tab-btn');
+  const triggers = document.querySelectorAll('.view-doc-trigger');
+
+  if (!modal || !modalContent) return;
+
+  function openDoc(trigger) {
+    const title = trigger.getAttribute('data-title') || 'Verified Document';
+    const issuer = trigger.getAttribute('data-issuer') || 'Soumyadip Pradhan';
+    const date = trigger.getAttribute('data-date') || '2026';
+    const id = trigger.getAttribute('data-id') || 'Verified';
+    const imgSrc = trigger.getAttribute('data-img') || '';
+    const pdfSrc = trigger.getAttribute('data-pdf') || '#';
+
+    if (titleEl) titleEl.textContent = title;
+    if (issuerEl) issuerEl.textContent = issuer;
+    if (dateEl) dateEl.textContent = date;
+    if (idEl) idEl.textContent = id;
+    if (imgEl) {
+      imgEl.src = imgSrc;
+      imgEl.alt = `${title} Preview`;
+    }
+
+    if (downloadBtn) {
+      downloadBtn.href = pdfSrc;
+      const cleanFileName = (title.replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf');
+      downloadBtn.setAttribute('download', cleanFileName);
+    }
+
+    if (tabBtn) {
+      tabBtn.href = pdfSrc;
+    }
+
+    modal.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      modal.classList.add('active');
+    });
+    document.body.classList.add('overflow-hidden');
+  }
+
+  function closeDoc() {
+    modal.classList.remove('active');
+    setTimeout(() => {
+      if (!modal.classList.contains('active')) {
+        modal.classList.add('hidden');
+      }
+    }, 280);
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  triggers.forEach(trig => {
+    trig.addEventListener('click', (e) => {
+      if (e.target.closest('a') && !e.target.closest('.view-doc-trigger')) return;
+      e.preventDefault();
+      openDoc(trig);
+    });
+
+    trig.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDoc(trig);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeDoc);
+  if (backdrop) backdrop.addEventListener('click', closeDoc);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeDoc();
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   5. Interactive Spotlight Card Glow (Optimized & Throttled)
    -------------------------------------------------------------------------- */
 function initSpotlightEffect() {
   const spotlightCards = document.querySelectorAll('.spotlight-card');
   if (spotlightCards.length === 0) return;
 
   spotlightCards.forEach(card => {
+    let ticking = false;
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
   });
 }
 
@@ -304,26 +458,33 @@ function initSkillsFilter() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Interactive 3D Card Tilt Effect
+   7. Interactive 3D Card Tilt Effect (Optimized with RAF)
    -------------------------------------------------------------------------- */
 function initTiltEffect() {
   const tiltCards = document.querySelectorAll('.tilt-card');
   if (tiltCards.length === 0) return;
 
   tiltCards.forEach(card => {
+    let ticking = false;
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
-      
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-    });
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = ((y - centerY) / centerY) * -5;
+          const rotateY = ((x - centerX) / centerX) * 5;
+          
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
 
     card.addEventListener('mouseleave', () => {
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
@@ -562,7 +723,7 @@ function initBackToTop() {
 }
 
 /* --------------------------------------------------------------------------
-   12. Scroll Reveal
+   12. Instant & Smooth Scroll Reveal (Pre-buffered for Zero Lag)
    -------------------------------------------------------------------------- */
 function initScrollReveal() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -581,11 +742,35 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0,
+    rootMargin: '250px 0px 100px 0px' // Pre-loads 250px before entering viewport so user never sees lag
   });
 
   revealElements.forEach((el) => revealObserver.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   12b. Viewport Animation Virtualization (Zero Lag & 60FPS Scrolling)
+   Pauses offscreen border-beam and GPU calculations
+   -------------------------------------------------------------------------- */
+function initPerformanceOptimization() {
+  const beamCards = document.querySelectorAll('.border-beam-card');
+  if ('IntersectionObserver' in window && beamCards.length > 0) {
+    const beamObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        } else {
+          entry.target.style.animationPlayState = 'paused';
+        }
+      });
+    }, { rootMargin: '120px 0px' });
+
+    beamCards.forEach((card) => {
+      card.style.animationPlayState = 'paused';
+      beamObserver.observe(card);
+    });
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -717,7 +902,39 @@ function initAIChatbot() {
   function generateSmartReply(input) {
     const q = input.toLowerCase().trim();
 
-    // 1. Projects Query
+    // 1. Certifications Query
+    if (/(certif|cisco|ethical hacker|apna college|dsa|java|infosys|springboard|wingspan|সনদ|সার্টিফিকেট)/i.test(q)) {
+      return `📜 <strong>Soumyadip's Verified Certifications:</strong><br><br>
+      1. 🛡️ <strong>Ethical Hacker — Cisco Networking Academy</strong><br>
+      • Issued: 16 Feb 2026 | ID: <code>998599d1-a090-4a13-82e0-468c5dcb9164</code><br>
+      👉 <a href="Certificate/Cisco_Ethical_Hacker_Certificate.pdf" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">View / Download Cisco Certificate (PDF) ↗</a><br><br>
+      2. ⚡ <strong>Alpha (DSA with Java) — Apna College</strong><br>
+      • Instructor: Shradha Khapra | ID: <code>693db5fdb869306830091834</code><br>
+      👉 <a href="Certificate/Apna_College_Alpha_DSA_Certificate.pdf" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">View / Download Apna College Certificate (PDF) ↗</a><br><br>
+      3. 🧠 <strong>Introduction to Artificial Intelligence — Infosys</strong><br>
+      • Issued: March 2026 | Verification: <code>verify.onwingspan.com</code><br>
+      👉 <a href="Certificate/Infosys_Springboard_AI_Certificate.pdf" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">View / Download Infosys Certificate (PDF) ↗</a>`;
+    }
+
+    // 2. Resume / CV Query
+    if (/(resume|cv|biodata|curriculum vitae|রিজিউমে|সিভি|ডাউনলোড)/i.test(q)) {
+      return `📄 <strong>Soumyadip Pradhan's Curriculum Vitae:</strong><br><br>
+      • <strong>Role:</strong> Software Developer | AI & ML Enthusiast<br>
+      • <strong>Undergraduate:</strong> B.Tech CSE (AI & ML) @ Lovely Professional University (CGPA: 7.6)<br>
+      • <strong>Academic Record:</strong> Class 12 (87%), Class 10 (87.14%)<br>
+      • <strong>Core Stacks:</strong> Python, C++, Java, Node.js, Express, MongoDB, PostgreSQL<br><br>
+      👉 <a href="CV/Soumyadip_Pradhan_Resume.pdf" download="Soumyadip_Pradhan_Resume.pdf" class="underline font-bold" style="color: var(--accent-primary);">📥 Click Here to Download Official Resume (PDF)</a>`;
+    }
+
+    // 3. Competitive Programming (LeetCode & GFG)
+    if (/(leetcode|gfg|geeksforgeeks|competitive|dsa problem|কোডিং|প্রবলেম)/i.test(q)) {
+      return `🧠 <strong>Competitive Programming & Problem Solving:</strong><br><br>
+      • <strong>LeetCode:</strong> <a href="https://leetcode.com/u/Soumyadip_pradhan/" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">@Soumyadip_pradhan on LeetCode ↗</a><br>
+      • <strong>GeeksforGeeks:</strong> <a href="https://www.geeksforgeeks.org/profile/pradhansou4onj" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">@pradhansou4onj on GeeksforGeeks ↗</a><br>
+      • <strong>GitHub:</strong> <a href="https://github.com/pradhansoumyadip00-dotcom" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">@pradhansoumyadip00-dotcom ↗</a>`;
+    }
+
+    // 4. Projects Query
     if (/(project|memora|private cloud|cloud|web app|work|বানিয়েছ|প্রজেক্ট|অ্যাপ|কাজ)/i.test(q)) {
       return `🚀 <strong>Soumyadip's Live Projects:</strong><br><br>
       1. ☁️ <strong>Memora — Private Cloud Vault:</strong><br>
@@ -728,35 +945,35 @@ function initAIChatbot() {
       👉 <a href="https://soumya-five.vercel.app/" target="_blank" class="underline font-bold" style="color: var(--accent-primary);">Explore Digital World ↗</a>`;
     }
 
-    // 2. Bengali / English Greetings
+    // 5. Bengali / English Greetings
     if (/^(hi|hello|hey|hola|namaste|kemon|halo|হাই|হ্যালো|নমস্কার|কেমন)/i.test(q)) {
-      return `Hello! 👋 I'm Soumyadip's AI Assistant. How can I help you today? You can ask about his <strong>projects</strong>, <strong>skills</strong>, <strong>education</strong>, or <strong>contact info</strong>!`;
+      return `Hello! 👋 I'm Soumyadip's AI Assistant. How can I help you today? You can ask about his <strong>certifications</strong> (Cisco, Apna College, Infosys), <strong>Resume / CV</strong>, <strong>projects</strong>, <strong>skills</strong>, or <strong>contact info</strong>!`;
     }
 
-    // 3. Education & Degree
+    // 6. Education & Degree
     if (/(education|degree|b\.?tech|college|university|lpu|school|পড়াশোনা|কলেজ|ডিগ্রি|ইউনিভার্সিটি)/i.test(q)) {
       return `🎓 <strong>Academic Background:</strong><br>
-      • <strong>Current:</strong> Pursuing B.Tech in Computer Science and Engineering (Specialization in AI & ML) at <strong>Lovely Professional University (LPU)</strong>.<br>
+      • <strong>Current:</strong> Pursuing B.Tech in Computer Science and Engineering (Specialization in AI & ML) at <strong>Lovely Professional University (LPU)</strong> (CGPA: 7.6).<br>
       • <strong>Higher Secondary (Class 12 - 2025):</strong> Sonachura K.C.A. Milan Vidyamandir (WBCHSE) — <strong>435/500 (87%)</strong>, Grade A+ (Percentile: 97.23%).<br>
       • <strong>Secondary (Class 10 - 2023):</strong> Sonachura K.C.A. Milan Vidyamandir (WBBSE) — <strong>610/700 (87.14%)</strong>, Grade A+.`;
     }
 
-    // 4. Results & Scores
+    // 7. Results & Scores
     if (/(result|score|marks|percentage|percentile|87|97|নম্বর|রেজাল্ট|গ্রেড)/i.test(q)) {
       return `📊 <strong>Academic Results Breakdown:</strong><br>
       • <strong>Higher Secondary (Class 12 - 2025):</strong> 435 / 500 (<strong>87%</strong>) | Grade: <strong>A+</strong> | Percentile: 97.23%<br>
       • <strong>Madhyamik (Class 10 - 2023):</strong> 610 / 700 (<strong>87.14%</strong>) | Grade: <strong>A+</strong>`;
     }
 
-    // 5. Skills & Programming Languages
+    // 8. Skills & Programming Languages
     if (/(skill|language|python|java|c\+\+|coding|tech|প্রোগ্রামিং|স্কিল|ভাষা)/i.test(q)) {
       return `💻 <strong>Soumyadip's Technical Arsenal:</strong><br>
       • <strong>Core / AI:</strong> Artificial Intelligence, Machine Learning basics, Data Structures & Algorithms.<br>
-      • <strong>Languages:</strong> Python, C, C++, Java.<br>
-      • <strong>Web & Tools:</strong> HTML5, CSS3, JavaScript, Git, GitHub.`;
+      • <strong>Languages:</strong> Python, C, C++, Java, JavaScript, SQL.<br>
+      • <strong>Web & Tools:</strong> HTML5, CSS3, JavaScript, Node.js, Express.js, MongoDB, PostgreSQL, Git, GitHub.`;
     }
 
-    // 6. Contact & Email
+    // 9. Contact & Email
     if (/(contact|email|reach|hire|message|linkedin|github|ইমেইল|যোগাযোগ|মেসেজ)/i.test(q)) {
       return `📬 <strong>Get in Touch:</strong><br>
       • <strong>Email:</strong> <a href="mailto:${USER_EMAIL}" class="underline font-semibold" style="color: var(--accent-primary);">${USER_EMAIL}</a> (Click to email or use the Copy button in the portfolio).<br>
@@ -764,18 +981,18 @@ function initAIChatbot() {
       • <strong>GitHub:</strong> <a href="https://github.com/pradhansoumyadip00-dotcom" target="_blank" class="underline font-semibold" style="color: var(--accent-primary);">@pradhansoumyadip00-dotcom</a>`;
     }
 
-    // 7. Who is Soumyadip / About
+    // 10. Who is Soumyadip / About
     if (/(who|about|soumyadip|profile|পরিচয়|সম্পর্কে|কে)/i.test(q)) {
-      return `✨ <strong>Soumyadip Pradhan</strong> is a B.Tech CSE (AI & ML) student at Lovely Professional University, aspiring to become an AI Engineer & Developer. He has built live applications like <strong>Memora Private Cloud</strong> and <strong>Soumya Digital World</strong>!`;
+      return `✨ <strong>Soumyadip Pradhan</strong> is a B.Tech CSE (AI & ML) student at Lovely Professional University, aspiring to become an AI Engineer & Developer. He has built live applications like <strong>Memora Private Cloud</strong> and <strong>Soumya Digital World</strong>, and is certified by <strong>Cisco</strong>, <strong>Apna College</strong>, and <strong>Infosys</strong>!`;
     }
 
-    // 8. Bengali Language polite greetings
+    // 11. Bengali Language polite greetings
     if (/(ভালো|ধন্যবাদ|থ্যাঙ্কস|থ্যাংক ইউ|thanks|thank you)/i.test(q)) {
-      return `You're very welcome! 😊 Feel free to check out the Projects section or reach out via the Contact section.`;
+      return `You're very welcome! 😊 Feel free to check out the Certifications, Resume, and Projects sections or reach out via the Contact form.`;
     }
 
     // Default Fallback
-    return `🤖 Thanks for your question! Soumyadip has built projects like <strong>Memora Cloud Vault</strong> and <strong>Soumya Digital World</strong>. You can ask me about his <strong>projects</strong>, <strong>education</strong>, <strong>scores (87% in HS)</strong>, or <strong>skills</strong>!`;
+    return `🤖 Thanks for your question! You can ask me about Soumyadip's <strong>certifications (Cisco, Apna College, Infosys)</strong>, <strong>downloading his Resume / CV</strong>, <strong>featured projects (Memora Cloud Vault)</strong>, <strong>academic scores (87% in HS)</strong>, or <strong>skills</strong>!`;
   }
 
   function escapeHtml(text) {

@@ -1,5 +1,7 @@
+# pyrefly: ignore [missing-import]
 import cv2
 import numpy as np
+# pyrefly: ignore [missing-import]
 from PIL import Image, ImageFilter
 
 def process_perfect_cutout():
