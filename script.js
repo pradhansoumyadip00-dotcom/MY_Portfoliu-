@@ -608,9 +608,15 @@ function initScrollSpy() {
 }
 
 /* --------------------------------------------------------------------------
-   10. Contact Form Validation & Email Copy Toast
+   10. Contact / Find Work Form Integration (EmailJS) & Toast Notifications
    -------------------------------------------------------------------------- */
 const USER_EMAIL = 'pradhansoumyadip00@gmail.com';
+
+const EMAILJS_CONFIG = {
+  serviceId: 'service_hjzsn55',
+  templateId: 'template_7i98nki',
+  publicKey: 'AFcI5Trke2PpJ6-fe'
+};
 
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -627,65 +633,176 @@ function initContactForm() {
     });
   });
 
-  if (form) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!form) return;
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const subjectInput = document.getElementById('subject');
+  const messageInput = document.getElementById('message');
+  const submitBtn = form.querySelector('button[type="submit"]');
 
-      const nameInput = document.getElementById('name');
-      const emailInput = document.getElementById('email');
-      const subjectInput = document.getElementById('subject');
-      const messageInput = document.getElementById('message');
-      const submitBtn = form.querySelector('button[type="submit"]');
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const subject = subjectInput.value.trim();
-      const message = messageInput.value.trim();
-
-      if (!name || !email || !subject || !message) {
-        showToast('Please fill out all required fields.', 'error');
-        return;
-      }
-
-      if (!emailRegex.test(email)) {
-        showToast('Please provide a valid email address.', 'error');
-        emailInput.focus();
-        return;
-      }
-
-      const originalBtnContent = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
-        Sending...
-      `;
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnContent;
-        form.reset();
-        showToast(`Thank you, ${name}! Your message is prepared for ${USER_EMAIL}.`, 'success');
-      }, 800);
-    });
+  // Helper to mark field validation error status
+  function setFieldError(input, hasError) {
+    if (!input) return;
+    if (hasError) {
+      input.style.borderColor = '#ef4444';
+      input.classList.add('border-rose-500');
+    } else {
+      input.style.borderColor = 'var(--border-subtle)';
+      input.classList.remove('border-rose-500');
+    }
   }
+
+  // Real-time clearance of validation errors as the user types
+  [nameInput, emailInput, subjectInput, messageInput].forEach(inp => {
+    if (inp) {
+      inp.addEventListener('input', () => setFieldError(inp, false));
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+    const subject = subjectInput ? subjectInput.value.trim() : '';
+    const message = messageInput ? messageInput.value.trim() : '';
+
+    // Field-by-field validation
+    if (!name || name.length < 2) {
+      showToast('Please enter your full name (at least 2 characters).', 'error');
+      if (nameInput) {
+        setFieldError(nameInput, true);
+        nameInput.focus();
+      }
+      return;
+    }
+
+    if (!email || !emailRegex.test(email)) {
+      showToast('Please provide a valid email address.', 'error');
+      if (emailInput) {
+        setFieldError(emailInput, true);
+        emailInput.focus();
+      }
+      return;
+    }
+
+    if (!subject || subject.length < 3) {
+      showToast('Please provide a subject (at least 3 characters).', 'error');
+      if (subjectInput) {
+        setFieldError(subjectInput, true);
+        subjectInput.focus();
+      }
+      return;
+    }
+
+    if (!message || message.length < 5) {
+      showToast('Please enter your message (at least 5 characters).', 'error');
+      if (messageInput) {
+        setFieldError(messageInput, true);
+        messageInput.focus();
+      }
+      return;
+    }
+
+    // Prepare template parameters covering standard EmailJS conventions
+    const templateParams = {
+      name: name,
+      from_name: name,
+      user_name: name,
+      email: email,
+      from_email: email,
+      reply_to: email,
+      user_email: email,
+      subject: subject,
+      title: subject,
+      message: message,
+      message_html: message
+    };
+
+    // UI Loading state
+    const originalBtnContent = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      Sending...
+    `;
+
+    // Ensure EmailJS is available
+    if (typeof emailjs === 'undefined') {
+      console.error('EmailJS SDK not loaded.');
+      showToast('Email service is temporarily unavailable. Please try again.', 'error');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnContent;
+      return;
+    }
+
+    // Dispatch message via EmailJS
+    emailjs.send(
+      EMAILJS_CONFIG.serviceId,
+      EMAILJS_CONFIG.templateId,
+      templateParams,
+      EMAILJS_CONFIG.publicKey
+    )
+    .then(response => {
+      console.log('EmailJS dispatch success:', response.status, response.text);
+      form.reset();
+      [nameInput, emailInput, subjectInput, messageInput].forEach(inp => setFieldError(inp, false));
+      showToast(`Thank you, ${name}! Your message has been sent directly to my Gmail.`, 'success');
+    })
+    .catch(error => {
+      console.error('EmailJS dispatch error:', error);
+      let errorMsg = 'Failed to send message. Please try again later.';
+      if (error && error.text) {
+        if (error.text.includes('Gmail_API: Invalid grant')) {
+          errorMsg = 'Gmail account requires reconnection in EmailJS dashboard.';
+        } else {
+          errorMsg = `Sending failed: ${error.text}`;
+        }
+      }
+      showToast(errorMsg, 'error');
+    })
+    .finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnContent;
+    });
+  });
 }
+
+let toastTimer = null;
 
 function showToast(message, type = 'success') {
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-message');
+  const toastIcon = document.getElementById('toast-icon');
   if (!toast || !toastMsg) return;
 
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+  }
+
   toastMsg.textContent = message;
+
+  if (toastIcon) {
+    if (type === 'error') {
+      toastIcon.textContent = '✕';
+      toastIcon.style.color = '#ef4444';
+    } else {
+      toastIcon.textContent = '✓';
+      toastIcon.style.color = '';
+    }
+  }
+
   toast.classList.add('show');
 
-  setTimeout(() => {
+  toastTimer = setTimeout(() => {
     toast.classList.remove('show');
-  }, 4000);
+  }, 4500);
 }
 
 /* --------------------------------------------------------------------------
